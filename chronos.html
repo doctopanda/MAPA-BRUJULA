@@ -1,51 +1,67 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BRÚJULA CHRONOS · Código Infarto</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eff4f1;color:#183f42;font:14px system-ui,sans-serif}header{background:#143d42;color:white;padding:15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}header strong{letter-spacing:1px}header a{color:white;margin-left:12px}main{max-width:1400px;margin:auto;padding:14px}.card{background:white;border:1px solid #d5e3da;border-radius:12px;padding:14px;margin:12px 0}.warn{background:#fff0dc;color:#74471d;border-radius:9px;padding:12px;line-height:1.5}h1{font-size:23px}h2{font-size:17px}h3{font-size:14px}p{line-height:1.5}.muted{font-size:12px;color:#597373}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.node{background:#f5f8f5;border:1px solid #d7e4de;padding:12px;border-radius:9px}label{display:block;font-weight:650;font-size:12px;margin:8px 0}select,input[type=number]{display:block;width:100%;padding:8px;border:1px solid #b9cec6;border-radius:7px;background:white;font:inherit;color:inherit}.check{display:flex;align-items:start;gap:7px;font-weight:500}button{padding:9px 12px;background:#146f65;color:white;border:0;border-radius:8px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.5}.row{display:flex;gap:8px;flex-wrap:wrap}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:8px;border-bottom:1px solid #dce8df;text-align:left;vertical-align:top}th{background:#e8f0ea}a{color:#146c63}summary{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d6a65d;outline-offset:2px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:8px}}
-</style></head><body><header><div><strong>✥ BRÚJULA CHRONOS</strong><div style="font-size:11px">Código Infarto · piloto de investigación v0.1</div></div><nav><a href="./index.html">ATLAS</a><a href="./nexus.html">NEXUS</a><a href="./command.html">COMMAND</a></nav></header><main><div class="warn"><b>SOLO SIMULACIÓN. NO USAR PARA DECIDIR O DEMORAR UNA URGENCIA REAL.</b> Activar 911/CRUM y protocolo institucional. Los supuestos no certifican recursos, acuerdos, tratamiento o traslado. No ingresar datos personales ni se proporcionan dosis.</div>
-<section class="card"><h1>Generador automático de cadenas · Aconchi</h1><p>Escenario docente: varón 66 años, diabetes, tabaquismo, atención IMSS Bienestar; IAMCEST identificado por profesional. Explora dos primeras unidades, Ures opcional y HGE como posible receptor. No es un directorio exhaustivo ni protocolo aprobado.</p><p id="status" role="status">Cargando catálogo…</p><button id="retry" hidden>Reintentar</button><div class="grid" id="case"></div><div id="flags"></div></section>
-<section class="card"><h2>1. Recursos y tiempos por unidad</h2><p class="muted">Todo recurso crítico empieza desconocido. “Sí” es únicamente un supuesto de simulación, no evidencia operativa. Los tiempos no son tiempos viales calculados.</p><div class="grid" id="nodes"></div></section>
+</style></head><body><header><div><strong>✥ BRÚJULA CHRONOS</strong><div style="font-size:11px">Código Infarto · IDEAL → REAL · piloto de investigación v0.2</div></div><nav><a href="./index.html">ATLAS</a><a href="./nexus.html">NEXUS</a><a href="./command.html">COMMAND</a></nav></header><main><div class="warn"><b>SOLO SIMULACIÓN. NO USAR PARA DECIDIR O DEMORAR UNA URGENCIA REAL.</b> Activar 911/CRUM y protocolo institucional. Los supuestos no certifican recursos, acuerdos, tratamiento o traslado. No ingresar datos personales ni se proporcionan dosis.</div>
+<section class="card"><h1>Generador automático de cadenas · Aconchi</h1><p>Escenario docente: varón 66 años, diabetes, tabaquismo, atención IMSS Bienestar; IAMCEST identificado por profesional. Explora dos primeras unidades, Ures opcional y HGE como posible receptor. No es un directorio exhaustivo ni protocolo aprobado.</p><p id="status" role="status">Cargando catálogo…</p><button id="retry" hidden>Reintentar</button><div class="grid" id="case"></div><div id="flags"></div><div class="row"><button id="ideal">Restaurar ideal hipotético</button><button id="unknown">Partir de datos desconocidos</button></div><p class="muted">El ideal incluye acuerdo hipotético, ECG ampliado, transporte y hemodinamia supuestos. No presume fibrinólisis en primer nivel ni constituye evaluación de cumplimiento normativo.</p></section>
+<section class="card"><h2>1. Recursos y tiempos por unidad</h2><p class="muted">El ideal inicia con capacidades básicas y ampliadas hipotéticas según función. Ningún supuesto es un recurso confirmado. Tiempos de demostración editables, no calculados por carretera. Desactiva recursos y observa la misma cadena recalculada.</p><div class="grid" id="nodes"></div></section>
 <section class="card"><h2>2. Tramos</h2><p class="muted">El supuesto de transporte/recepción incluye personal competente, monitorización, desfibrilación, soporte según caso y coordinación. No sustituye checklist validado ni confirmación de ambulancia.</p><div class="grid" id="links"></div></section>
-<section class="card"><h2>3. Cadenas generadas</h2><p class="muted">Compara tiempos solo dentro de estrategias del mismo tipo. Referencias: FMC–ECG 10 min, FMC–dispositivo 120 min para traslado por ICP primaria. El éxito de fibrinólisis y el rescate no están modelados.</p><div class="row"><button id="run" disabled>Calcular alternativas</button><button id="export" disabled>Exportar JSON</button><button id="reset">Restablecer</button></div><p id="summary" role="status"></p><div class="scroll"><table><thead><tr><th>Cadena</th><th>Estrategia</th><th>FMC a ECG</th><th>FMC a fibrinólisis</th><th>FMC a dispositivo (supuesto)</th><th>Estado y requisitos</th></tr></thead><tbody id="results"></tbody></table></div></section>
-<section class="card"><h2>Fuentes · revisión pendiente</h2><p><a href="https://www.jacc.org/doi/full/10.1016/j.jacc.2024.11.009">ACC/AHA SCA 2025, secciones 5.2.1–5.2.2 y evaluación inicial</a> · <a href="https://www.imss.gob.mx/sites/all/statics/guiasclinicas/357GER.pdf">GPC IMSS-357-13, p.26 (histórica)</a> · <a href="https://www.imss.gob.mx/sites/all/statics/guiasclinicas/357GRR.pdf">GRR (revisión íntegra pendiente)</a> · <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support">AHA ALS 2025</a> · <a href="https://sidof.segob.gob.mx/notas/docFuente/5361072">NOM-034</a> · <a href="https://sidof.segob.gob.mx/notas/5731108">Convenio federal DOF 20/06/2024</a> · <a href="https://www.gob.mx/salud/prensa/019-todas-las-entidades-cuentan-con-equipo-para-atender-infarto-al-corazon-jorge-alcocer-varela">Hemodinamia histórica HGE</a>. No se ha comprobado acuerdo específico UMF 47 ni operación actual.</p></section></main><script>'use strict';
+<section class="card"><h2>3. Cadenas generadas</h2><p class="muted">Compara tiempos solo dentro de estrategias del mismo tipo. Referencias: FMC–ECG 10 min, FMC–dispositivo 120 min para traslado por ICP primaria. El éxito de fibrinólisis y el rescate no están modelados. Troponina no añade espera obligatoria en este modelo IAMCEST. No se recomienda una ruta clínica real.</p><div class="row"><button id="run" disabled>Calcular alternativas</button><button id="export" disabled>Exportar JSON</button><button id="reset">Restablecer</button></div><p id="summary" role="status"></p><div class="scroll"><table><thead><tr><th>Cadena</th><th>Estrategia</th><th>FMC a ECG</th><th>FMC a fibrinólisis</th><th>FMC a dispositivo (solo ICP primaria)</th><th>Arribo HGE</th><th>Δ vs ideal (min)</th><th>Estado, actividades y requisitos</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section class="card"><h2>Fuentes · revisión pendiente</h2><p><a href="https://sidof.segob.gob.mx/notas/docFuente/5596456">NOM-005-SSA3-2018, 6.1 y apéndices A/H</a> (el mínimo de medicina general no exige ECG), <a href="https://sidof.segob.gob.mx/notas/docFuente/5284306">NOM-016-SSA3-2012, apéndice Q</a>, <a href="https://platiica.economia.gob.mx/normalizacion/nom-009-ssa3-2013/">NOM-009-SSA3-2013</a>, <a href="https://sinba.salud.gob.mx/SSASINERHIAS">SINERHIAS, diccionario 2024 y reportes</a>, <a href="https://calidad.salud.gob.mx/site/calidad/docs/dec-acr_00A.pdf">Manual de acreditación histórico, anexo 8.3</a>. Cédulas individuales de las cuatro unidades no recuperadas.</p><p><a href="https://www.jacc.org/doi/full/10.1016/j.jacc.2024.11.009">ACC/AHA SCA 2025, secciones 5.2.1–5.2.2 y evaluación inicial</a> · <a href="https://www.imss.gob.mx/sites/all/statics/guiasclinicas/357GER.pdf">GPC IMSS-357-13, p.26 (histórica)</a> · <a href="https://www.imss.gob.mx/sites/all/statics/guiasclinicas/357GRR.pdf">GRR (revisión íntegra pendiente)</a> · <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support">AHA ALS 2025</a> · <a href="https://sidof.segob.gob.mx/notas/docFuente/5361072">NOM-034</a> · <a href="https://sidof.segob.gob.mx/notas/5731108">Convenio federal DOF 20/06/2024</a> · <a href="https://www.gob.mx/salud/prensa/019-todas-las-entidades-cuentan-con-equipo-para-atender-infarto-al-corazon-jorge-alcocer-varela">Hemodinamia histórica HGE</a>. No se ha comprobado acuerdo específico UMF 47 ni operación actual.</p></section></main><script>'use strict';
+
 
 const IDS={csr:'SRIMB000021',umf:'SRIMS000010',ures:'SRIMB001964',hge:'SRIMB002203'};
 const NAMES={csr:'CSR Aconchi',umf:'UMF 47 Aconchi',ures:'Hospital Comunitario Ures',hge:'Hospital General del Estado'};
 const EDGES=[['csr','ures'],['umf','ures'],['csr','hge'],['umf','hge'],['ures','hge']];
-const REQ={ecg:'ECG de 12 derivaciones e interpretación',team:'Equipo clínico y atención inicial',monitor:'Monitorización y reanimación',lysis:'Fibrinólisis: fármaco, equipo y protocolo',pci:'ICP: sala, equipo y recepción'};
+const REQ={ecg:'ECG de 12 derivaciones e interpretación',team:'Equipo clínico y atención inicial',monitor:'Monitorización y reanimación',lysis:'Fibrinólisis: fármaco, equipo y protocolo',pci:'ICP: sala, equipo y recepción',biomarker:'Troponina: toma, método y reactivos'};
+const PROFILE={team:'Personal y atención asumidos; no garantiza presencia en turno',ecg:'Capacidad de 12 derivaciones hipotética; SINERHIAS 36369 no garantiza tipo ni funcionamiento',monitor:'Capacidad ampliada hipotética; SINERHIAS 10647/33586',lysis:'Servicio especial, nunca inferido del nivel de atención',pci:'Hemodinamia histórica; sala, equipo y disponibilidad supuestos',biomarker:'Método, personal y reactivos hipotéticos; no inferidos de un analizador'};
 function num(x){return x==null||String(x).trim()===''||!Number.isFinite(+x)||+x<0||+x>10080?null:+x}
 function sum(a){return a.some(x=>x===null)?null:a.reduce((s,x)=>s+x,0)}
-function fresh(){return {onset:'',stable:'unknown',eligible:'unknown',agreement:false,intermediate:false,review:false,nodes:Object.fromEntries(Object.keys(IDS).map(k=>[k,{enabled:true,ecg:'unknown',team:'unknown',monitor:'unknown',lysis:'unknown',pci:'unknown',fmc:'',ecgTime:'',departure:'',needle:'',device:''}])),links:Object.fromEntries(EDGES.map(([a,b])=>[a+'_'+b,{travel:'',transport:'unknown'}]))}}
+function fresh(mode='ideal'){
+ const c={mode,onset:'',stable:'unknown',eligible:'unknown',agreement:false,intermediate:false,priorECG:false,nodes:Object.fromEntries(Object.keys(IDS).map(k=>[k,{enabled:true,ecg:'unknown',team:'unknown',monitor:'unknown',lysis:'unknown',pci:'unknown',biomarker:'unknown',fmc:'',ecgTime:'',departure:'',needle:'',device:''}])),links:Object.fromEntries(EDGES.map(([a,b])=>[a+'_'+b,{travel:'',transport:'unknown'}]))};
+ if(mode==='ideal'){
+  Object.assign(c,{onset:'60',stable:'yes',eligible:'yes',agreement:true,intermediate:false});
+  for(const [id,u] of Object.entries(c.nodes)){Object.assign(u,{team:'yes',monitor:'yes',ecg:'yes',biomarker:id==='ures'||id==='hge'?'yes':'no',lysis:id==='ures'?'yes':'no',pci:id==='hge'?'yes':'no',fmc:'0',ecgTime:'5',departure:id==='ures'?'30':'15',needle:id==='ures'?'20':'',device:id==='hge'?'25':''})}
+  const t={csr_ures:45,umf_ures:45,csr_hge:100,umf_hge:100,ures_hge:65};
+  for(const [k,v] of Object.entries(c.links))Object.assign(v,{travel:String(t[k]),transport:'yes'});
+ }
+ return c;
+}
 function enumerate(c){
  const rows=[];
  for(const first of ['csr','umf']){
   for(const intermediate of [false,true]){
    const nodes=intermediate?[first,'ures','hge']:[first,'hge'];
    for(const strategy of ['pci','lysis_first',...(intermediate?['lysis_ures']:[])]){
-    const missing=[],blocked=[],warnings=[];
+    const missing=[],blocked=[],warnings=[],timeline=[];
     const need=(id,k)=>{let v=c.nodes[id][k];if(v!=='yes')(v==='no'?blocked:missing).push(NAMES[id]+': '+REQ[k]);};
-    if(first==='umf'&&!c.agreement)blocked.push('Acuerdo hipotético de acceso planificado UMF apagado; no restringe urgencias reales');
-    for(const id of nodes){if(!c.nodes[id].enabled)blocked.push(NAMES[id]+': apagado');need(id,'team');need(id,'monitor')}
-    need(first,'ecg');need('hge','pci');
+    if(first==='umf'&&!c.agreement)blocked.push('Acuerdo hipotético UMF apagado; no restringe urgencias reales');
+    for(const id of nodes){if(!c.nodes[id].enabled)blocked.push(NAMES[id]+': apagado en escenario');need(id,'team');need(id,'monitor')}
+    need('hge','pci');
     const lysis=strategy==='lysis_first'?first:strategy==='lysis_ures'?'ures':null;
-    if(intermediate&&!c.intermediate&&lysis!=='ures')blocked.push('Escala intermedia sin justificación clínica declarada');
-    if(lysis){need(lysis,'lysis');if(c.eligible!=='yes')(c.eligible==='no'?blocked:missing).push('Elegibilidad a fibrinólisis no afirmada por médico')}
-    if(c.stable!=='yes')missing.push('Rama de estabilidad clínica no confirmada; requiere valoración específica');
-    if(!c.review)missing.push('Ejercicio no declarado clínicamente admisible');
-    const onset=num(c.onset);if(onset===null)missing.push('Inicio de síntomas a FMC');else if(onset>=720)blocked.push('Fuera del alcance de presentación temprana del piloto (<12 horas)');
-    let elapsed=num(c.nodes[first].fmc),needle=null,ecg=sum([elapsed,num(c.nodes[first].ecgTime)]);
+    if(intermediate&&!c.intermediate&&lysis!=='ures'&&(c.priorECG||c.nodes[first].ecg==='yes'||c.nodes.ures.ecg!=='yes'))blocked.push('Escala intermedia sin función adicional declarada');
+    if(lysis){need(lysis,'lysis');if(c.eligible!=='yes')(c.eligible==='no'?blocked:missing).push('Elegibilidad a fibrinólisis no afirmada en hipótesis')}
+    if(c.stable!=='yes')missing.push('Estabilidad no afirmada; rama específica fuera del piloto');
+    const onset=num(c.onset);if(onset===null)missing.push('Inicio de síntomas a FMC');else if(onset>=720)blocked.push('Fuera del alcance de presentación temprana (<12 horas)');
+    let elapsed=num(c.nodes[first].fmc),needle=null,ecg=c.priorECG?0:null,ecgNode=c.priorECG?'previo':null,ecgUnknown=false;
     for(let i=0;i<nodes.length;i++){
-     const id=nodes[i],u=c.nodes[id];if(id==='hge'){elapsed=sum([elapsed,num(u.device)]);break}
-     const departure=num(u.departure);
-     if(id===first&&num(u.ecgTime)!==null&&departure!==null&&num(u.ecgTime)>departure)blocked.push('ECG posterior a salida');
-     if(id===lysis){let t=num(u.needle);needle=sum([elapsed,t]);if(t!==null&&departure!==null&&t>departure)blocked.push('Fibrinólisis posterior a salida');if(id===first&&t!==null&&num(u.ecgTime)!==null&&t<num(u.ecgTime))blocked.push('Fibrinólisis anterior a ECG')}
-     const link=c.links[id+'_'+nodes[i+1]];if(link.transport!=='yes')(link.transport==='no'?blocked:missing).push('Transporte/recepción: '+NAMES[id]+' → '+NAMES[nodes[i+1]]);
-     elapsed=sum([elapsed,departure,num(link.travel)]);
+     const id=nodes[i],u=c.nodes[id],arrival=elapsed,actions=[u.team==='yes'?'Valoración/continuidad por equipo competente (supuesto)':'Atención clínica sin capacidad confirmada'],stageLimit=id==='hge'?(lysis?0:num(u.device)):num(u.departure);
+     if(ecgNode===null){
+      if(u.ecg==='yes'){const t=num(u.ecgTime);ecg=sum([arrival,t]);ecgNode=id;actions.push('ECG de 12 derivaciones e interpretación (supuesto)');if(!(id==='hge'&&lysis)&&t!==null&&stageLimit!==null&&t>stageLimit)blocked.push(NAMES[id]+': ECG posterior a salida/intervención');}
+      else{if(u.ecg==='unknown')ecgUnknown=true;actions.push('ECG no disponible/confirmado aquí; se exploran etapas posteriores');}
+     }else actions.push('ECG ya contemplado en la hipótesis; no se exige repetir para avanzar');
+     if(u.monitor==='yes')actions.push('Monitorización y soporte de reanimación supuestos');
+     if(u.biomarker==='yes')actions.push('Troponina posible si indicada, en paralelo, sin retrasar reperfusión');else actions.push('Troponina no disponible/confirmada; no se añade espera obligatoria');
+     if(lysis===id){const t=num(u.needle);needle=sum([arrival,t]);actions.push(u.lysis==='yes'?'Fibrinólisis hipotética condicionada a criterios y contraindicaciones; traslado posterior':'Fibrinólisis no disponible/confirmada');if(ecg===null||ecgNode===null)missing.push(NAMES[id]+': ECG diagnóstico previo a fibrinólisis no establecido');if(needle!==null&&ecg!==null&&needle<ecg)blocked.push('Fibrinólisis anterior al ECG');if(t!==null&&stageLimit!==null&&t>stageLimit)blocked.push('Fibrinólisis posterior a salida')}
+     if(id==='hge'){elapsed=sum([arrival,stageLimit]);actions.push(lysis?'Recepción especializada y evaluación de reperfusión/rescate; no se fija tiempo de ICP posterior a lisis':u.pci==='yes'?'ICP primaria: tiempo a dispositivo supuesto':'ICP no disponible/confirmada');timeline.push({id,arrival,departure:lysis?null:elapsed,actions});break}
+     const link=c.links[id+'_'+nodes[i+1]];if(link.transport!=='yes')(link.transport==='no'?blocked:missing).push('Traslado/recepción: '+NAMES[id]+' → '+NAMES[nodes[i+1]]);
+     const depart=sum([arrival,stageLimit]);actions.push('Coordinación, preparación y traslado asistido (supuesto)');timeline.push({id,arrival,departure:depart,actions});elapsed=sum([depart,num(link.travel)]);
     }
+    if(ecgNode===null)(ecgUnknown?missing:blocked).push('No hay ECG diagnóstico en la cadena modelada');
     if(ecg===null||elapsed===null||(lysis&&needle===null))missing.push('Tiempos incompletos');
     if(lysis&&onset!==null&&needle!==null&&onset+needle>=720)blocked.push('Fibrinólisis fuera de ventana temprana modelada');
     if(ecg!==null&&ecg>10)warnings.push('FMC–ECG supera referencia de 10 min');
     if(strategy==='pci'&&elapsed!==null&&elapsed>120)warnings.push('FMC–dispositivo supera referencia de 120 min para traslado');
-    if(lysis)warnings.push('Traslado posterior a centro ICP; no se modela éxito de reperfusión ni rescate. Tiempo a dispositivo es supuesto, no indicación.');
-    rows.push({nodes,strategy,ecg,needle,device:elapsed,blocked,missing,warnings,state:blocked.length?'Excluida':missing.length?'Información insuficiente':'Comparable como hipótesis'});
+    if(lysis)warnings.push('No se modela éxito de reperfusión, rescate ni momento de angiografía; se muestra arribo a HGE.');
+    rows.push({key:nodes.join('_')+'_'+strategy,nodes,strategy,ecg,ecgNode,needle,device:strategy==='pci'?elapsed:null,hgeArrival:timeline.at(-1)?.arrival??null,timeline,blocked,missing,warnings,state:blocked.length?'Excluida':missing.length?'Información insuficiente':'Comparable como hipótesis'});
    }
   }
  }
@@ -56,10 +72,10 @@ function best(rows,strategy){return rows.filter(r=>r.state==='Comparable como hi
 const BASE='https://ddyymyhyadtidwfjuevq.supabase.co/rest/v1',KEY="sb_publishable_6Fn8JDF4zzOT8YYUaH-1Gw_jfoDIuSu";
 
 const $=k=>document.getElementById(k);
-let c=fresh(),catalog=null,rows=[];
-const TRI=[['unknown','Desconocido'],['yes','Sí (supuesto)'],['no','No (supuesto)']];
+let c=fresh(),catalog=null,rows=[],baseline=enumerate(fresh());
+const TRI=[['unknown','Desconocido'],['yes','Activo (hipótesis)'],['no','Apagado (hipótesis)']];
 function el(tag,txt,p){const x=document.createElement(tag);x.textContent=txt??'';if(p)p.append(x);return x}
-function invalidate(){rows=[];$('results').replaceChildren();$('summary').textContent='Configuración modificada. Recalcula.';$('export').disabled=true}
+function invalidate(){if(catalog&&!$('run').disabled)run();else{rows=[];$('results').replaceChildren();$('summary').textContent='Cotejo de catálogo pendiente.';$('export').disabled=true}}
 function select(p,label,options,value,cb){const l=el('label',label,p),x=el('select','',l);for(const [k,t] of options)x.add(new Option(t,k));x.value=value;x.onchange=()=>{cb(x.value);invalidate()}}
 function numeric(p,label,value,cb){const l=el('label',label,p),x=el('input','',l);x.type='number';x.min='0';x.max='10080';x.step='any';x.placeholder='Sin dato';x.value=value;x.oninput=()=>{cb(x.value);invalidate()}}
 function check(p,label,value,cb){const l=el('label','',p);l.className='check';const x=el('input','',l);x.type='checkbox';x.checked=value;l.append(document.createTextNode(label));x.onchange=()=>{cb(x.checked);invalidate()}}
@@ -70,17 +86,17 @@ function draw(){
  select($('case'),'Elegibilidad a fibrinólisis declarada por médico (incluye contraindicaciones)',TRI,c.eligible,v=>c.eligible=v);
  check($('flags'),'Activar acuerdo hipotético de acceso planificado a UMF 47',c.agreement,v=>c.agreement=v);
  check($('flags'),'Escala en Ures justificada clínicamente para el ejercicio',c.intermediate,v=>c.intermediate=v);
- check($('flags'),'Hipótesis revisada por equipo clínico para simulación; no atención real',c.review,v=>c.review=v);
+ check($('flags'),'ECG diagnóstico ya realizado al FMC (supuesto de caso confirmado)',c.priorECG,v=>c.priorECG=v);
  for(const [k,id] of Object.entries(IDS)){
   const u=c.nodes[k],p=el('section','',$('nodes'));p.className='node';const unit=catalog?.units.find(x=>x.clues===id);
   el('h3',unit?.name||NAMES[k],p);el('p',id+' · '+(unit?.level_of_care||'Catálogo pendiente'),p).className='muted';
   const r=catalog?.resources.filter(x=>x.clues===id)||[];el('p','SINERHIAS julio 2026: '+(r.length?r.map(x=>x.resource_type+' '+(x.reported_total??'sin dato')).join(' · '):'sin reporte recuperado'),p).className='muted';
   if(k==='hge')el('p','Antecedente de hemodinamia anunciado por Salud federal en 2024. Disponibilidad actual sin confirmar.',p).className='muted';
   check(p,'Unidad activa en el escenario',u.enabled,v=>u.enabled=v);
-  for(const req of (k==='hge'?['team','monitor','pci']:k==='ures'?['team','monitor','lysis']:['ecg','team','monitor','lysis']))select(p,REQ[req],TRI,u[req],v=>u[req]=v);
-  if(k==='hge'){numeric(p,'Recepción a dispositivo (min)',u.device,v=>u.device=v)}
+  for(const req of (k==='hge'?['team','monitor','ecg','pci','biomarker']:['ecg','team','monitor','lysis','biomarker'])){select(p,REQ[req],TRI,u[req],v=>u[req]=v);el('div',PROFILE[req],p).className='muted'}
+  if(k==='hge'){numeric(p,'Llegada a ECG interpretado (min, si se realiza aquí)',u.ecgTime,v=>u.ecgTime=v);numeric(p,'Recepción a dispositivo (min, solo ICP primaria)',u.device,v=>u.device=v)}
   else{
-   if(k!=='ures'){numeric(p,'FMC a llegada inicial (min; 0 si FMC allí)',u.fmc,v=>u.fmc=v);numeric(p,'Llegada a ECG interpretado (min)',u.ecgTime,v=>u.ecgTime=v)}
+   if(k!=='ures')numeric(p,'FMC a llegada inicial (min; 0 si FMC allí)',u.fmc,v=>u.fmc=v);numeric(p,'Llegada a ECG interpretado (min, si se realiza aquí)',u.ecgTime,v=>u.ecgTime=v)
    numeric(p,'Llegada a salida (min; incluye coordinación, espera y preparación)',u.departure,v=>u.departure=v);numeric(p,'Llegada a fibrinólisis (min; solo rama correspondiente)',u.needle,v=>u.needle=v);
   }
  }
@@ -88,13 +104,13 @@ function draw(){
 }
 function run(){
  rows=enumerate(c);$('results').replaceChildren();
- for(const r of rows){const tr=el('tr','',$('results'));el('td',r.nodes.map(k=>NAMES[k]).join(' → '),tr);el('td',r.strategy==='pci'?'ICP primaria':'Farmacoinvasiva: '+(r.strategy==='lysis_ures'?'Ures':'primera unidad'),tr);for(const n of [r.ecg,r.needle,r.device])el('td',n==null?'Sin dato':n+' min',tr);const td=el('td','',tr);el('strong',r.state,td);const d=el('details','',td);el('summary','Ver requisitos / alertas',d);for(const v of [...r.blocked,...r.missing,...r.warnings])el('p',v,d)}
+ for(const r of rows){const tr=el('tr','',$('results'));el('td',r.nodes.map(k=>NAMES[k]).join(' → '),tr);el('td',r.strategy==='pci'?'ICP primaria':'Farmacoinvasiva: '+(r.strategy==='lysis_ures'?'Ures':'primera unidad'),tr);for(const n of [r.ecg,r.needle,r.device,r.hgeArrival])el('td',n==null?'—':n+' min',tr);const b=baseline.find(x=>x.key===r.key),metric=r.strategy==='pci'?'device':'needle';const diff=r[metric]!=null&&b?.[metric]!=null&&r.state==='Comparable como hipótesis'&&b.state==='Comparable como hipótesis'?r[metric]-b[metric]:null;el('td',diff==null?'—':(diff>0?'+':'')+diff,tr);const td=el('td','',tr);el('strong',r.state,td);const d=el('details','',td);el('summary','Ver actividades por nodo / alertas',d);for(const v of [...r.blocked,...r.missing,...r.warnings])el('p',v,d);for(const stage of r.timeline){el('h3',NAMES[stage.id]+' · llegada FMC+'+(stage.arrival??'sin dato')+' min',d);for(const a of stage.actions)el('p',a,d)}}
  const counts=rows.filter(r=>r.state==='Comparable como hipótesis').length,p=best(rows,'pci');
- $('summary').textContent=rows.length+' cadenas generadas · '+counts+' comparables como hipótesis. '+(p?'Menor tiempo supuesto entre cadenas ICP: '+p.device+' min.':'Ninguna cadena ICP completa.')+' No selecciona tratamiento ni destino real.';
+ $('summary').textContent=rows.length+' cadenas generadas · '+counts+' comparables como hipótesis. '+(p?'Menor tiempo supuesto entre cadenas ICP: '+p.device+' min.':'Ninguna cadena ICP completa.')+' No selecciona tratamiento ni destino real. Tiempos de demostración, no predicciones. Ideal de referencia fijo.';
  $('export').disabled=false;
 }
-$('run').onclick=run;$('reset').onclick=()=>{c=fresh();draw();invalidate()};
-$('export').onclick=()=>{const data={version:'chronos-0.1',notice:'SIMULACION NO CLINICA. No usar para atención real.',config:c,rows};const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='BRUJULA_CHRONOS_escenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('run').onclick=run;$('reset').onclick=$('ideal').onclick=()=>{c=fresh();draw();invalidate()};$('unknown').onclick=()=>{c=fresh('unknown');draw();invalidate()};
+$('export').onclick=()=>{const data={version:'chronos-0.2',notice:'SIMULACION NO CLINICA. No usar para atención real.',config:c,baseline,rows};const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='BRUJULA_CHRONOS_escenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 async function get(t,q){const r=await fetch(BASE+'/'+t+'?'+new URLSearchParams(q),{headers:{apikey:KEY,Accept:'application/json'}});if(!r.ok)throw Error(t+' '+r.status);return r.json()}
 async function load(){
  $('run').disabled=true;$('retry').hidden=true;
