@@ -1,6 +1,6 @@
 {
   "schema": "aura.alexandria.crosswalk.v1",
-  "version": "2026-12-06.1",
+  "version": "2026-12-06.2",
   "source": "ALEXANDRIA snapshot; human-authored thematic associations, not official ICD mapping",
   "clinical_approved": false,
   "records": [
@@ -933,6 +933,154 @@
       "prefixes": [
         "O14",
         "O15"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/436GER_.pdf",
+      "code": "IMSS-436-19",
+      "title": "Emergencias obstétricas",
+      "source": "IMSS",
+      "kind": "GER",
+      "prefixes": [
+        "O00",
+        "O14",
+        "O15",
+        "O46",
+        "O72",
+        "O75"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/436GRR_.pdf",
+      "code": "IMSS-436-19",
+      "title": "Emergencias obstétricas",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "O00",
+        "O14",
+        "O15",
+        "O46",
+        "O72",
+        "O75"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/635GER_0.pdf",
+      "code": "IMSS-635-19",
+      "title": "Cólico renoureteral en urgencias",
+      "source": "IMSS",
+      "kind": "GER",
+      "prefixes": [
+        "N20",
+        "N21",
+        "N23"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/635GRR_0.pdf",
+      "code": "IMSS-635-19",
+      "title": "Cólico renoureteral en urgencias",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "N20",
+        "N21",
+        "N23"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/262GER.pdf",
+      "code": "IMSS-262-19",
+      "title": "Ictericia neonatal",
+      "source": "IMSS",
+      "kind": "GER",
+      "prefixes": [
+        "P55",
+        "P56",
+        "P57",
+        "P58",
+        "P59"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/262GRR.pdf",
+      "code": "IMSS-262-19",
+      "title": "Ictericia neonatal",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "P55",
+        "P56",
+        "P57",
+        "P58",
+        "P59"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/272GER.pdf",
+      "code": "IMSS-272-18",
+      "title": "Sepsis materna",
+      "source": "IMSS",
+      "kind": "GER",
+      "prefixes": [
+        "O85",
+        "O86"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/272GRR.pdf",
+      "code": "IMSS-272-18",
+      "title": "Sepsis materna",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "O85",
+        "O86"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/084GER.pdf",
+      "code": "IMSS-084-08",
+      "title": "Sepsis y choque séptico · referencia histórica",
+      "source": "IMSS",
+      "kind": "GER",
+      "prefixes": [
+        "A40",
+        "A41",
+        "R572"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/084GRR.pdf",
+      "code": "IMSS-084-08",
+      "title": "Sepsis y choque séptico · referencia histórica",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "A40",
+        "A41",
+        "R572"
       ],
       "status": "thematic_only",
       "clinical_approved": false
