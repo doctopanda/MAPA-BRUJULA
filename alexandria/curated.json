@@ -130,5 +130,193 @@
     "status": "located",
     "clinical_approved": false,
     "discovery": "curated_direct_reference_not_retrieved_by_runner"
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-436-19",
+    "title": "Emergencias obstétricas",
+    "kind": "GER",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/436GER_.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "pdf_resolved_cover_unavailable",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "O00",
+      "O14",
+      "O15",
+      "O46",
+      "O72",
+      "O75"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-436-19",
+    "title": "Emergencias obstétricas",
+    "kind": "GRR",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/436GRR_.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "cover_checked",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "O00",
+      "O14",
+      "O15",
+      "O46",
+      "O72",
+      "O75"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-635-19",
+    "title": "Cólico renoureteral en urgencias",
+    "kind": "GER",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/635GER_0.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "cover_checked",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "N20",
+      "N21",
+      "N23"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-635-19",
+    "title": "Cólico renoureteral en urgencias",
+    "kind": "GRR",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/635GRR_0.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "cover_checked",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "N20",
+      "N21",
+      "N23"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-262-19",
+    "title": "Ictericia neonatal",
+    "kind": "GER",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/262GER.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "access_failed",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "P55",
+      "P56",
+      "P57",
+      "P58",
+      "P59"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-262-19",
+    "title": "Ictericia neonatal",
+    "kind": "GRR",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/262GRR.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "cover_checked",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "P55",
+      "P56",
+      "P57",
+      "P58",
+      "P59"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-272-18",
+    "title": "Sepsis materna",
+    "kind": "GER",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/272GER.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=15",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "cover_checked",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "O85",
+      "O86"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-272-18",
+    "title": "Sepsis materna",
+    "kind": "GRR",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/272GRR.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=15",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "cover_checked",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "O85",
+      "O86"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-084-08",
+    "title": "Sepsis y choque séptico · referencia histórica",
+    "kind": "GER",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/084GER.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=17&page=1",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "access_failed",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "A40",
+      "A41",
+      "R572"
+    ]
+  },
+  {
+    "source": "IMSS",
+    "code": "IMSS-084-08",
+    "title": "Sepsis y choque séptico · referencia histórica",
+    "kind": "GRR",
+    "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/084GRR.pdf",
+    "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=17&page=1",
+    "status": "located",
+    "clinical_approved": false,
+    "discovery": "curated_catalog_pair",
+    "document_check": "access_failed",
+    "checked_date": "2026-12-06",
+    "prefixes": [
+      "A40",
+      "A41",
+      "R572"
+    ]
   }
 ]
