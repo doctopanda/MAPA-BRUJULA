@@ -198,7 +198,7 @@ function preparedness(annual,lead){
  const out=[];let group=null;
  for(const w of annual){
   const type=!w.d?'Sin cobertura del modelo':!w.top?.feasible?'Meta no alcanzada':w.initial?.feasible?'Capacidad base suficiente en hipótesis':'Ampliación necesaria en hipótesis';
-  if(group&&group.type===type&&group.end===w.week-1){group.end=w.week;group.peak=Math.max(group.peak??0,w.events??0);group.weeks++}
+  if(group&&group.type===type&&group.end===w.week-1){group.end=w.week;group.peak=w.events==null?group.peak:Math.max(group.peak??0,w.events);group.weeks++}
   else {group={type,start:w.week,end:w.week,weeks:1,peak:w.events??null};out.push(group)}
  }
  return out.filter(x=>x.type!=='Capacidad base suficiente en hipótesis').map(x=>({...x,prepareWeek:x.start-lead>=1?x.start-lead:null,previousYear:x.start-lead<1,priority:x.type==='Sin cobertura del modelo'?'Revisar datos/alcance':x.type==='Meta no alcanzada'?'Revisar supuestos y capacidad':'Evaluar ampliación antes del periodo'}));
@@ -223,7 +223,7 @@ function fixedPortfolio(annual,cfg){
 }
 function stressTests(chosen,cfg,delta){
  if(!chosen?.d||!delta)return [];
- const scenarios=[{name:'Configuración actual',cfg,scale:1},{name:'Ures fuera de servicio',cfg:{...cfg,ures:false},scale:1},{name:'HGE fuera de servicio',cfg:{...cfg,hge:false},scale:1},{name:'Colaboración UMF suspendida',cfg:{...cfg,agreement:false},scale:1},{name:'Demanda adicional 50%',cfg,scale:1.5},{name:'Demanda adicional 100%',cfg,scale:2},{name:'Ures fuera + demanda adicional 50%',cfg:{...cfg,ures:false},scale:1.5}];
+ const scenarios=[{name:'Cartera fija sin contingencia adicional',cfg,scale:1},{name:'Ures fuera de servicio',cfg:{...cfg,ures:false},scale:1},{name:'HGE fuera de servicio',cfg:{...cfg,hge:false},scale:1},{name:'Colaboración UMF suspendida',cfg:{...cfg,agreement:false},scale:1},{name:'Demanda adicional 50%',cfg,scale:1.5},{name:'Demanda adicional 100%',cfg,scale:2},{name:'Ures fuera + demanda adicional 50%',cfg:{...cfg,ures:false},scale:1.5}];
  return scenarios.map(s=>{const total=Math.ceil(chosen.d.total*s.scale),csr=Math.round(total*cfg.share/100),d={total,csr,umf:total-csr};if(total>60)return {name:s.name,total,status:'Fuera de alcance',completed:null,unserved:null,wait:null,pass:false};
  const c=ORACLE.configure(baseFor(s.cfg),d,delta),r=ORACLE.simulate(c,'earliest');const pass=r.unserved===0&&(r.completed===0||r.meanDispatch<=cfg.target);
  return {name:s.name,total,status:pass?'Meta hipotética alcanzada':'Meta no alcanzada',completed:r.completed,unserved:r.unserved,wait:r.meanDispatch,pass};
