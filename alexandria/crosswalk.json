@@ -1,0 +1,967 @@
+{
+  "schema": "aura.alexandria.crosswalk.v1",
+  "version": "2026-12-06.1",
+  "source": "ALEXANDRIA snapshot; human-authored thematic associations, not official ICD mapping",
+  "clinical_approved": false,
+  "records": [
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3047",
+      "code": "DIF-257-21",
+      "title": "Rehabilitación interdisciplinaria en adultos de 18 a 59 años con amputación de extremidad inferior",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "Z89"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3051",
+      "code": "DIF-331-21",
+      "title": "Rehabilitación integral de adultos después de un evento vascular cerebral",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "I69"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3058",
+      "code": "DIF-400-21",
+      "title": "Manifestaciones clínicas para la sospecha del abuso físico en niñas, niños y adolescentes desde el nacimiento hasta los 18 años de edad para los tres niveles de atención de salud",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "T74"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3079",
+      "code": "IMSS-028-22",
+      "title": "Atención y cuidados multidisciplinarios en el embarazo",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "Z34",
+        "Z35",
+        "O09"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3024",
+      "code": "IMSS-037-21",
+      "title": "Diagnóstico y tratamiento de la enfermedad pulmonar obstructiva crónica",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "J44"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3045",
+      "code": "IMSS-095-24",
+      "title": "Evaluación y tratamiento nutricional del adulto mayor en el primer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "E40",
+        "E41",
+        "E42",
+        "E43",
+        "E44",
+        "E46",
+        "R63"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3028",
+      "code": "IMSS-102-22",
+      "title": "Diagnóstico y tratamiento inicial de la enfermedad vascular cerebral isquémica aguda en el segundo y tercer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "I63"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3032",
+      "code": "IMSS-137-21",
+      "title": "Diagnóstico y tratamiento del síndrome de dificultad respiratoria en el recién nacido prematuro",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "P22"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3046",
+      "code": "IMSS-233-22",
+      "title": "Diagnóstico y tratamiento de dislipidemias (hipercolesterolemia) en el adulto",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "E78"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3078",
+      "code": "IMSS-236-24",
+      "title": "Diagnóstico y tratamiento integral de la fractura de cadera en la persona adulta mayor",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "S720",
+        "S721",
+        "S722"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3060",
+      "code": "IMSS-273-24",
+      "title": "Prevención, diagnóstico y tratamiento de las infecciones asociadas a catéter central",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "T802",
+        "T827"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3027",
+      "code": "IMSS-320-24",
+      "title": "Diagnóstico y tratamiento de la diabetes gestacional",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "O24"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3075",
+      "code": "IMSS-336-24",
+      "title": "Tratamiento de la infección por virus de la hepatitis C",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "B171",
+        "B182"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3053",
+      "code": "IMSS-357-21",
+      "title": "Diagnóstico y tratamiento del infarto agudo de miocardio con elevación del segmento ST",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "I210",
+        "I211",
+        "I212",
+        "I213"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3055",
+      "code": "IMSS-385-22",
+      "title": "Diagnóstico y tratamiento de los trastornos del sueño en el adulto",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "G47"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3033",
+      "code": "IMSS-393-24",
+      "title": "Diagnóstico y tratamiento de la enfermedad de Alzheimer en el adulto mayor",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "G30",
+        "F00"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3065",
+      "code": "IMSS-429-24",
+      "title": "Rehabilitación cardiovascular",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "Z50",
+        "I25"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3018",
+      "code": "IMSS-476-24",
+      "title": "Abordaje multidisciplinario y tratamiento de mucopolisacaridosis tipo II",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "E761"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3061",
+      "code": "IMSS-496-21",
+      "title": "Prevención, diagnóstico y tratamiento de la otitis media aguda en la edad pediátrica",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "H65",
+        "H66"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3014",
+      "code": "IMSS-506-24",
+      "title": "Abordaje multidisciplinario y tratamiento de enfermedad de Pompe",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "E740"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3048",
+      "code": "IMSS-558-24",
+      "title": "Prescripción razonada en la persona mayor",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4080",
+      "code": "IMSS-624-24",
+      "title": "Prevención, Diagnóstico y Tratamiento de la Neumonía asociada a ventilación mecánica",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "J95",
+        "J18"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3070",
+      "code": "IMSS-727-24",
+      "title": "Terapia de reemplazo renal y manejo conservador en la enfermedad renal crónica estadio 5 en el segundo y tercer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "N185"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3071",
+      "code": "IMSS-806-22",
+      "title": "Diagnóstico, tratamiento y prevención de la exacerbación de asma en adultos",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "J45",
+        "J46"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4095",
+      "code": "IMSSB-015-25",
+      "title": "Diagnóstico y Tratamiento de Hernias Inguinales y Femorales no complicadas en el adulto en el segundo y tercer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "K40",
+        "K41"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4094",
+      "code": "IMSSB-361-25",
+      "title": "Amigdalectomía en Pediatría en el Segundo y Tercer nivel de Atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "J35"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4085",
+      "code": "SS-0025-24",
+      "title": "Prevención, diagnóstico y tratamiento del sobrepeso y la obesidad en pediatría",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "E66"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3026",
+      "code": "SS-004-24",
+      "title": "Diagnóstico y referencia oportuna del cáncer de testículo en el primer y segundo nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "C62"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3017",
+      "code": "SS-011-22",
+      "title": "Prevención, diagnóstico, tratamiento y pronóstico de la pancreatitis aguda",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "K85"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3050",
+      "code": "SS-022-24",
+      "title": "Prevención y detección temprana de cáncer de pulmón en el primer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "C34"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3019",
+      "code": "SS-023-22",
+      "title": "Prevención, diagnóstico y referencia de trastornos por consumo de sustancias psicoactivas en adolescentes y adultos en el primer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "F10",
+        "F11",
+        "F12",
+        "F13",
+        "F14",
+        "F15",
+        "F16",
+        "F17",
+        "F18",
+        "F19"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4092",
+      "code": "SS-024-25",
+      "title": "Prevención, diagnóstico y tratamiento de la Caries dental",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "K02"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3022",
+      "code": "SS-027-21",
+      "title": "Diagnóstico y tratamiento de la infección de vías urinarias no complicada en menores de 18 años en el primer y segundo niveles de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "N30",
+        "N39"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3036",
+      "code": "SS-077-24",
+      "title": "Diagnóstico y tratamiento de la Infección aguda, no complicada del tracto urinario en mujeres de 18 a 59 años de edad en el primer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "N30",
+        "N39"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4082",
+      "code": "SS-097-24",
+      "title": "Prevención, diagnóstico y tratamiento de la Intoxicación etílica y síndrome de abstinencia alcohólica en el adulto",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "F10",
+        "T51"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3029",
+      "code": "SS-103-21",
+      "title": "Prevención y manejo de la hemorragia postparto",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "O72"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3031",
+      "code": "SS-120-21",
+      "title": "Diagnóstico y tratamiento de la neumonía bacteriana adquirida en la comunidad en población menor a 18 años",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "J13",
+        "J14",
+        "J15",
+        "J18"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3052",
+      "code": "SS-146-24",
+      "title": "Prevención, detección, diagnóstico, tratamiento y seguimiento de lesiones precursoras de cáncer de cuello del útero",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "N87",
+        "D06"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3034",
+      "code": "SS-152-22",
+      "title": "Prevención primaria, secundaria y rehabilitación cardiaca del Infarto agudo de miocardio en el primer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "I21",
+        "I25"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3059",
+      "code": "SS-156-24",
+      "title": "Prevención, diagnóstico y tratamiento de diarrea aguda en pacientes de 2 meses a 5 años de edad en el primer y segundo nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "A09"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3037",
+      "code": "SS-158-22",
+      "title": "Detección, diagnóstico y tratamiento del trastorno por déficit de atención e hiperactividad en pediatría (TDAH) en el primer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "F90"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3038",
+      "code": "SS-160-22",
+      "title": "Diagnóstico y tratamiento de la cetoacidosis diabética y el estado hiperglucémico hiperosmolar en población mayor de 18 años de edad",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "E101",
+        "E111",
+        "E121",
+        "E131",
+        "E141",
+        "E100",
+        "E110",
+        "E120",
+        "E130",
+        "E140"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3057",
+      "code": "SS-188-24",
+      "title": "Prevención, diagnóstico y referencia oportuna de enfermedad renal crónica en pacientes menores de 18 años",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "N18"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4091",
+      "code": "SS-200-25",
+      "title": "Diagnóstico y tratamiento del absceso y la fístula anal en el adulto",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "K60",
+        "K61"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3040",
+      "code": "SS-202-22",
+      "title": "Promoción, prescripción y aplicación de métodos anticonceptivos",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "Z30"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3041",
+      "code": "SS-207-23",
+      "title": "Diagnóstico y tratamiento de la endometriosis",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "N80"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4093",
+      "code": "SS-213-25",
+      "title": "Diagnóstico y tratamiento de la Fisura Anal en el adulto",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "K600",
+        "K601",
+        "K602"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3042",
+      "code": "SS-217-21",
+      "title": "Prevención y tratamiento del herpes zóster en el adulto",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "B02"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3039",
+      "code": "SS-219-24",
+      "title": "Diagnóstico y tratamiento de la insuficiencia cardiaca aguda en población mayor de 18 años",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "I50"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3044",
+      "code": "SS-226-20",
+      "title": "Detección, referencia oportuna y pautas de egreso hospitalario del recién nacido de término",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "Z38"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3043",
+      "code": "SS-231-24",
+      "title": "Diagnóstico y tratamiento de lesión renal aguda en pediatría en el segundo y tercer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "N17"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3049",
+      "code": "SS-302-21",
+      "title": "Diagnóstico y tratamiento de la diabetes mellitus tipo 1 y 2 en paciente pediátrico en los tres niveles de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "E10",
+        "E11"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3063",
+      "code": "SS-511-22",
+      "title": "Diagnóstico y tratamiento de las pacientes con tumores anexiales benignos",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "D27",
+        "N83"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3077",
+      "code": "SS-526-24",
+      "title": "Diagnóstico y tratamiento de la Inhalación o Ingestión de Cuerpo Extraño en población menor de 18 años de edad en segundo y tercer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "T17",
+        "T18"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3066",
+      "code": "SS-572-21",
+      "title": "Diagnóstico y tratamiento del síndrome de apnea obstructiva del sueño en población pediátrica y adulta en el primer y segundo nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "G473"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3067",
+      "code": "SS-595-23",
+      "title": "Prevención, diagnóstico y tratamiento de la fiebre manchada por Rickettsia rickettsii (FMRR) en el primero y segundo nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "A770"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3069",
+      "code": "SS-666-21",
+      "title": "Prevención, diagnóstico y manejo de la depresión prenatal y posparto en el primer y segundo niveles de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "F32",
+        "F33",
+        "O99",
+        "F53"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=4081",
+      "code": "SS-757-25",
+      "title": "Prevención, diagnóstico y tratamiento de la Infección por Chikungunya en población mayor de 18 años de edad en el primer nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "A920"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3073",
+      "code": "SS-831-21",
+      "title": "Prevención, abordaje y manejo de bacteriuria asintomática e infección de vías urinarias durante el embarazo",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "O23"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://gpc.salud.gob.mx/DDIMBE/DDIMBE/ContenidoGuia?DocumentoID=3074",
+      "code": "SS-832-22",
+      "title": "Detección, diagnóstico y tratamiento del trastorno depresivo mayor en la infancia, adolescencia y adultez en el primer y segundo nivel de atención",
+      "source": "CENETEC",
+      "kind": "GPC digital",
+      "prefixes": [
+        "F32",
+        "F33"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf",
+      "code": null,
+      "title": "PRONAM Diabetes tipo 2 y síndrome metabólico",
+      "source": "CSG",
+      "kind": "PRONAM",
+      "prefixes": [
+        "E11"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf",
+      "code": null,
+      "title": "PRONAM Hipertensión Arterial Sistémica",
+      "source": "CSG",
+      "kind": "PRONAM",
+      "prefixes": [
+        "I10",
+        "O14",
+        "O15"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf",
+      "code": null,
+      "title": "PRONAM Enfermedad Renal Crónica",
+      "source": "CSG",
+      "kind": "PRONAM",
+      "prefixes": [
+        "N18"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf",
+      "code": null,
+      "title": "PRONAM Sobrepeso y Obesidad",
+      "source": "CSG",
+      "kind": "PRONAM",
+      "prefixes": [
+        "E66"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf",
+      "code": null,
+      "title": "PRONAM Primeros 1000 días de vida",
+      "source": "CSG",
+      "kind": "PRONAM",
+      "prefixes": [
+        "Z34",
+        "Z39",
+        "Z00"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-cancer-de-mama.pdf",
+      "code": null,
+      "title": "PRONAM Cáncer de mama",
+      "source": "CSG",
+      "kind": "PRONAM",
+      "prefixes": [
+        "C50"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-dengue.pdf",
+      "code": null,
+      "title": "PRONAM Dengue",
+      "source": "CSG",
+      "kind": "PRONAM",
+      "prefixes": [
+        "A90",
+        "A91",
+        "A97"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/infografia-dengue.pdf",
+      "code": null,
+      "title": "Infografía Dengue",
+      "source": "CSG",
+      "kind": "Infografía",
+      "prefixes": [
+        "A90",
+        "A91",
+        "A97"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/031GRR.pdf",
+      "code": "IMSS-031-08",
+      "title": "Diagnóstico de apendicitis aguda",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "K35"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/234GRR.pdf",
+      "code": "IMSS-234-09",
+      "title": "Neumonía adquirida en la comunidad",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "J12",
+        "J13",
+        "J14",
+        "J15",
+        "J16",
+        "J18"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/156GRR.pdf",
+      "code": "SSA-156-08",
+      "title": "Diarrea aguda en niños (versión anterior; cotejar SS-156-24)",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "A09"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    },
+    {
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/020GRR.pdf",
+      "code": "S-020-08",
+      "title": "Preeclampsia",
+      "source": "IMSS",
+      "kind": "GRR",
+      "prefixes": [
+        "O14",
+        "O15"
+      ],
+      "status": "thematic_only",
+      "clinical_approved": false
+    }
+  ],
+  "version_review": [
+    {
+      "older": "SSA-156-08",
+      "candidate": "SS-156-24",
+      "family": "eda",
+      "reason": "Mismo tema y población; cotejar criterios de referencia antes de reutilizar la GRR anterior."
+    },
+    {
+      "older": "IMSS-336-10",
+      "candidate": "IMSS-336-24",
+      "family": null,
+      "reason": "Tratamiento hepatitis C; no extrapolar esquemas anteriores."
+    },
+    {
+      "older": "SS-120-08",
+      "candidate": "SS-120-21",
+      "family": null,
+      "reason": "Neumonía pediátrica; cotejar población y recomendaciones."
+    },
+    {
+      "older": "IMSS-757-15",
+      "candidate": "SS-757-25",
+      "family": null,
+      "reason": "Chikungunya; comparar alcance y actualización."
+    }
+  ]
+}
