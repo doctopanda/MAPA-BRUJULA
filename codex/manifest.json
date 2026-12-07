@@ -1,0 +1,36 @@
+{
+  "schema": "brujula.cie10.catalog.v1",
+  "source": "https://www.datos.gob.mx/dataset/catalogo_cie_10/resource/8e99b4f4-9b12-4e6a-9379-4bcb7a9cd69e",
+  "download_url": "https://www.datos.gob.mx/api/3/action/datastore_search",
+  "publisher": "Hospital Juárez de México / Secretaría de Salud",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "resource_id": "8e99b4f4-9b12-4e6a-9379-4bcb7a9cd69e",
+  "source_last_modified": null,
+  "retrieved_utc": "2026-12-07T03:37:57.676345+00:00",
+  "source_sha256": "df1f85158f56748808d24d7363c17c166bfcf8b7f018032fa872b40f69e039f5",
+  "csv_sha256": "3cb34234cdaa15b656d415efc0d528e794caf5544f60afb39f8d8f8d8060bd86",
+  "codes": 14497,
+  "source_rows": 14498,
+  "identical_duplicates": 0,
+  "noncode_rows": [
+    {
+      "row": 14499,
+      "reason": "source sentinel 9999; not a diagnosis code",
+      "source_fields": {
+        "CATALOG_KEY": "9999",
+        "NOMBRE": "9999",
+        "CAPITULO": "NO",
+        "CLAVE_CAPITULO": "NO",
+        "LSEX": "NO",
+        "LINF": "NO",
+        "LSUP": "NO",
+        "VALID": "NO",
+        "RUBRICA_TYPE": "NO",
+        "YEAR_APLICACION": "NO",
+        "DIA_SIS": "NO"
+      }
+    }
+  ],
+  "clinical_validation": false
+}
