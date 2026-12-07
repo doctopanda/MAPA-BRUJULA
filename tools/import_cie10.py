@@ -54,7 +54,43 @@ def main():
     if not meta.get("success") or meta.get("result",{}).get("id")!=RID: raise ValueError("Unexpected resource identity")
     resource=meta["result"]
     if str(resource.get("format","")).upper()!="CSV": raise ValueError("Source is not declared CSV")
-    url=resource["url"];raw=fetch(url)
+    url=resource["url"]
+    if permitted(url):
+        try: raw=fetch(url)
+        except Exception as exc:
+            print("Direct CSV unavailable; using official datastore:",type(exc).__name__)
+            raw=None
+    else:
+        print("Direct URL outside approved government HTTPS domains; using official datastore")
+        raw=None
+    if raw is None:
+        url=API+"datastore_search"
+        offset=0; total=None; seen_ids=set(); buffer=io.StringIO(newline=""); writer=None
+        while True:
+            q=urllib.parse.urlencode({"resource_id":RID,"limit":1000,"offset":offset,"sort":"_id asc"})
+            page=json.loads(fetch(url+"?"+q,15_000_000))
+            if not page.get("success"): raise ValueError("Datastore request failed")
+            result=page["result"]
+            count=result.get("total")
+            if not isinstance(count,int) or count<5000 or count>100000 or (total is not None and count!=total): raise ValueError("Inconsistent or incomplete datastore count")
+            total=count
+            records=result.get("records",[])
+            if not records: raise ValueError("Unexpected empty page")
+            if writer is None:
+                heads={normal(k):k for k in records[0]}
+                if not {"CATALOG_KEY","NOMBRE"}<=heads.keys(): raise ValueError("Required catalog fields absent")
+                fields=[k for k in FIELDS if k in heads]
+                writer=csv.DictWriter(buffer,fieldnames=fields,lineterminator="\n");writer.writeheader()
+            for row in records:
+                key=row.get("_id")
+                if key is None or key in seen_ids: raise ValueError("Missing or duplicated datastore row id")
+                seen_ids.add(key)
+                writer.writerow({k:row.get(heads[k],"") for k in fields})
+            offset+=len(records)
+            if offset==total: break
+            if offset>total: raise ValueError("Datastore exceeds reported count")
+        raw=buffer.getvalue().encode("utf-8")
+        print("Official datastore rows recovered:",total)
     data,n,rows,dup=process(raw)
     output=pathlib.Path("codex");output.mkdir(exist_ok=True)
     manifest={"schema":"brujula.cie10.catalog.v1","source":SOURCE,"download_url":url,"publisher":"Hospital Juárez de México / Secretaría de Salud","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","resource_id":RID,"source_last_modified":resource.get("last_modified"),"retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_sha256":hashlib.sha256(raw).hexdigest(),"csv_sha256":hashlib.sha256(data).hexdigest(),"codes":n,"source_rows":rows,"identical_duplicates":dup,"clinical_validation":False}
