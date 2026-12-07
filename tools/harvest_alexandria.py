@@ -114,11 +114,22 @@ def test():
     assert not allowed("https://www.imss.gob.mx.evil.com/a")
 def main():
     test()
-    tasks=[("IMSS",IMSS+("&page="+str(i) if i else ""),imss_parse) for i in range(27)]+[("CENETEC",CEN,cen_parse),("CSG",PRO,pro_parse)]
     gathered=[];audit=[]
-    # Two workers, bounded list of public index pages, no recursive crawling.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
-        for records,entry in ex.map(job,tasks): gathered.extend(records);audit.append(entry)
+    # Stop this source after first explicit denial; do not bypass restrictions.
+    for i in range(27):
+        url=IMSS+("&page="+str(i) if i else "")
+        records,entry=job(("IMSS",url,imss_parse))
+        gathered.extend(records);audit.append(entry)
+        if entry["status"]=="failed":
+            for j in range(i+1,27):
+                audit.append({"source":"IMSS","url":IMSS+"&page="+str(j),"count":0,"status":"not_attempted_after_failure"})
+            break
+        time.sleep(.4)
+    for task in [("CENETEC",CEN,cen_parse),("CSG",PRO,pro_parse)]:
+        records,entry=job(task);gathered.extend(records);audit.append(entry)
+    if len(gathered)<10: raise ValueError("insufficient new metadata; keep previous index")
+    curated=json.loads(pathlib.Path("alexandria/curated.json").read_text(encoding="utf-8"))
+    gathered.extend(x for x in curated if allowed(x["url"]) and x["clinical_approved"] is False)
     unique={}
     for x in gathered:
         if x["url"] not in unique or (not unique[x["url"]]["code"] and x["code"]): unique[x["url"]]=x
@@ -126,14 +137,14 @@ def main():
     if len(docs)<10: raise ValueError("insufficient extracted metadata; existing library remains intact")
     # Only twelve PDF transfers, temporary bytes, no original content committed.
     candidates=[x for x in docs if x["kind"] in ("GRR","PRONAM")]
-    priority=[x for x in candidates if x["source"]=="CSG"][:6]+[x for x in candidates if x["source"]=="IMSS"][:6]
+    priority=[x for x in candidates if x["source"]=="CSG"][:6]+([x for x in candidates if x["source"]=="IMSS"][:6] if any(x["source"]=="IMSS" and x["status"]=="ok" for x in audit) else [])
     checks=[]
     for x in priority:
         checks.append(verify(x));time.sleep(.3)
     pairs={}
     for x in docs:
         if x["source"]=="IMSS" and x["code"]: pairs.setdefault(x["code"],set()).add(x["kind"])
-    manifest={"schema":"aura.alexandria.v1","retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"records":docs,"pages":audit,"pdf_checks":checks,"counts":{"documents":len(docs),"sources":{s:sum(x["source"]==s for x in docs) for s in ["IMSS","CENETEC","CSG"]},"paired_guide_codes":sum({"GER","GRR"}<=k for k in pairs.values()),"verified_pdf_transfers":sum(x["status"]=="retrieved_transiently" for x in checks),"pages_ok":sum(x["status"]=="ok" for x in audit)},"clinical_approved":False}
+    manifest={"schema":"aura.alexandria.v1","retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"records":docs,"pages":audit,"pdf_checks":checks,"counts":{"documents":len(docs),"sources":{s:sum(x["source"]==s for x in docs) for s in ["IMSS","CENETEC","CSG"]},"paired_guide_codes":sum({"GER","GRR"}<=k for k in pairs.values()),"verified_pdf_transfers":sum(x["status"]=="retrieved_transiently" for x in checks),"pages_ok":sum(x["status"]=="ok" for x in audit)},"clinical_approved":False,"curated_count":len(curated)}
     out=pathlib.Path("alexandria");out.mkdir(exist_ok=True)
     (out/"index.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(manifest["counts"],ensure_ascii=False))
