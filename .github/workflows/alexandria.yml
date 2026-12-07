@@ -1,0 +1,31 @@
+name: ALEXANDRIA public clinical metadata harvest
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/alexandria.yml'
+      - 'tools/harvest_alexandria.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: alexandria-harvest
+  cancel-in-progress: false
+jobs:
+  harvest:
+    if: github.repository == 'doctopanda/MAPA-BRUJULA' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Harvest public references and verify small PDF sample
+        run: python3 tools/harvest_alexandria.py
+      - name: Commit metadata only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add alexandria/index.json
+          git diff --cached --quiet && exit 0
+          git commit -m "data: update Alexandria public clinical reference index"
+          git pull --rebase origin main
+          git push origin HEAD:main
