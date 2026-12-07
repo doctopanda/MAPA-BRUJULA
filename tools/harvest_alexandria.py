@@ -127,7 +127,14 @@ def main():
         time.sleep(.4)
     for task in [("CENETEC",CEN,cen_parse),("CSG",PRO,pro_parse)]:
         records,entry=job(task);gathered.extend(records);audit.append(entry)
-    if len(gathered)<10: raise ValueError("insufficient new metadata; keep previous index")
+    previous_path=pathlib.Path("alexandria/index.json")
+    previous=json.loads(previous_path.read_text(encoding="utf-8")) if previous_path.exists() else {}
+    if previous and (previous.get("schema")!="aura.alexandria.v1" or previous.get("clinical_approved") is not False):
+        raise ValueError("previous index invalid")
+    fresh_urls={x["url"] for x in gathered}
+    retained=[{**x,"discovery":"retained_previous_snapshot"} for x in previous.get("records",[]) if x["url"] not in fresh_urls and allowed(x["url"]) and x.get("clinical_approved") is False]
+    # Absence from a subsequent partial response is never proof of withdrawal.
+    gathered.extend(retained)
     curated=json.loads(pathlib.Path("alexandria/curated.json").read_text(encoding="utf-8"))
     gathered.extend(x for x in curated if allowed(x["url"]) and x["clinical_approved"] is False)
     unique={}
@@ -140,11 +147,12 @@ def main():
     priority=[x for x in candidates if x["source"]=="CSG"][:6]+([x for x in candidates if x["source"]=="IMSS"][:6] if any(x["source"]=="IMSS" and x["status"]=="ok" for x in audit) else [])
     checks=[]
     for x in priority:
-        checks.append(verify(x));time.sleep(.3)
+        check=verify(x);checks.append(check);time.sleep(.3)
+        if check["status"]=="failed" and ("403" in check.get("error","") or "429" in check.get("error","")): break
     pairs={}
     for x in docs:
         if x["source"]=="IMSS" and x["code"]: pairs.setdefault(x["code"],set()).add(x["kind"])
-    manifest={"schema":"aura.alexandria.v1","retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"records":docs,"pages":audit,"pdf_checks":checks,"counts":{"documents":len(docs),"sources":{s:sum(x["source"]==s for x in docs) for s in ["IMSS","CENETEC","CSG"]},"paired_guide_codes":sum({"GER","GRR"}<=k for k in pairs.values()),"verified_pdf_transfers":sum(x["status"]=="retrieved_transiently" for x in checks),"pages_ok":sum(x["status"]=="ok" for x in audit)},"clinical_approved":False,"curated_count":len(curated)}
+    manifest={"schema":"aura.alexandria.v1","retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"records":docs,"pages":audit,"pdf_checks":checks,"counts":{"documents":len(docs),"sources":{s:sum(x["source"]==s for x in docs) for s in ["IMSS","CENETEC","CSG"]},"paired_guide_codes":sum({"GER","GRR"}<=k for k in pairs.values()),"verified_pdf_transfers":sum(x["status"]=="retrieved_transiently" for x in checks),"pages_ok":sum(x["status"]=="ok" for x in audit)},"clinical_approved":False,"curated_count":len(curated),"fresh_reference_urls":len(fresh_urls),"retained_reference_urls":len(retained),"previous_retrieved_utc":previous.get("retrieved_utc"),"note":"A retained record is not evidence of current availability or validity."}
     out=pathlib.Path("alexandria");out.mkdir(exist_ok=True)
     (out/"index.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(manifest["counts"],ensure_ascii=False))
