@@ -135,7 +135,7 @@ function evidenceFamily(c){
 }
 function evidenceEvaluate(c){
  const family=evidenceFamily(c),data=c.evidenceAnswers||{},hits=[],missing=[],limitations=[];
- const add=(id,doc,page,decision,priority,requirement)=>hits.push({id,doc,page,decision,priority,requirement,status:'draft',approved:false});
+ const add=(id,doc,page,decision,priority,requirement)=>hits.push({id,doc,page,decision,priority,requirement,status:'draft',approved:false,priorityInterpretation:'Prioridad de trabajo derivada del texto; no categoría de triaje validada'});
  if(!family)return {family:null,hits,missing,limitations:['Sin regla específica incorporada'],approved:false};
  if(!Number.isInteger(c.age)||c.age<18||c.age>120)return {family,hits,missing:['Edad adulta requerida para este prototipo'],limitations:['Rama pediátrica no implementada'],approved:false};
  if(c.pregnancy==='unknown')missing.push('Embarazo sin determinar');
@@ -271,9 +271,9 @@ function evidenceFields(){
 }
 function renderEvidence(){
  const p=$('evidenceResult');p.replaceChildren();const a=evidenceEvaluate(c);el('h2','CODEX · Evidencia de referencia (borrador)',p);
- if(!a.family){el('p','Sin motor adicional para este diagnóstico. No se generan decisiones por semejanza de código.',p).className='muted';return}
+ if(!a.family){el('p','Sin motor adicional para este diagnóstico. No se generan decisiones por semejanza de código.',p).className='muted';return}if(a.family==='obst'){const l=el('a','GRR S-020-08 · algoritmos 3–5; revisión complementaria pendiente',p);l.href=EVIDENCE_DOCS.obst.url;l.target='_blank';l.rel='noopener noreferrer'}
  el('p',a.hits.length?'Criterios coincidentes: '+a.hits.length:'No se identificó un criterio positivo en este subconjunto; no acredita seguridad.',p);
- for(const r of a.hits){const b=el('div','',p);b.className='codex';el('strong',r.id+' · '+r.decision,b);el('p','Necesidad a verificar: '+r.requirement,b);const d=EVIDENCE_DOCS[r.doc],link=el('a',d.title+' · '+d.edition+' · p. '+r.page+' impresa',b);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';if(d.official){const x=el('a','Ficha oficial GPC',b);x.href=d.official;x.target='_blank';x.rel='noopener noreferrer'}}
+ for(const r of a.hits){const b=el('div','',p);b.className='codex';el('strong',r.id+' · '+r.decision,b);el('p','Necesidad a verificar: '+r.requirement,b);el('p',r.priorityInterpretation,b).className='muted';const d=EVIDENCE_DOCS[r.doc],link=el('a',d.title+' · '+d.edition+' · p. '+r.page+' impresa',b);link.href=d.url;link.target='_blank';link.rel='noopener noreferrer';if(d.official){const x=el('a','Ficha oficial GPC',b);x.href=d.official;x.target='_blank';x.rel='noopener noreferrer'}}
  if(a.missing.length)el('p','Sin determinar: '+a.missing.join(' · '),p).className='muted';
  for(const l of a.limitations)el('p',l,p).className='muted';
  el('p','Validación institucional pendiente. No se asigna hospital, tratamiento, prioridad de despacho ni traslado real. Para urgencias reales, seguir protocolo y 911/CRUM.',p).className='muted';
@@ -290,8 +290,8 @@ function renderDxInfo(){
 $('dxSearch').oninput=renderDx;
 $('dxResults').onchange=()=>{$('dxUse').disabled=!$('dxResults').value};
 $('dxUse').onclick=()=>{const r=matches.find(x=>codeKey(x.code)===$('dxResults').value);if(!r)return;clearEvidence();chosenDx=r;c.catalogCode=r.code;c.catalogLabel=r.label;c.catalogSource=r.source;c.stemiConfirmed=false;c.diagnosis='catalog_only';fields();renderDxInfo();run()};
-$('dxFile').onchange=async()=>{const id=++catVersion,f=$('dxFile').files?.[0];if(!f)return;try{if(f.size>30000000)throw Error('Archivo superior a 30 MB');const a=importCatalog(await f.text(),'CSV local aportado; origen no autenticado');if(id!==catVersion)return;catalog=a.records;catalogManifest=null;catSource='CSV local · '+a.duplicates+' duplicados idénticos y '+a.noncode+' registros 9999 no diagnósticos omitidos';chosenDx=null;c.catalogCode=null;c.catalogLabel=null;c.catalogSource=null;c.stemiConfirmed=false;c.diagnosis='catalog_only';fields();renderDx();run()}catch(e){if(id===catVersion)$('codexStatus').textContent='Importación rechazada: '+e.message+'. Se conserva el catálogo anterior.'}finally{if(id===catVersion)$('dxFile').value=''}};
-$('dxReset').onclick=()=>{catVersion++;catalog=SEED;catalogManifest=null;catSource='Semilla orientativa: no es el catálogo oficial completo';chosenDx=null;c.catalogCode=null;c.catalogLabel=null;c.catalogSource=null;c.stemiConfirmed=false;c.diagnosis='catalog_only';fields();renderDx();run()};
+$('dxFile').onchange=async()=>{const id=++catVersion,f=$('dxFile').files?.[0];if(!f)return;try{if(f.size>30000000)throw Error('Archivo superior a 30 MB');const a=importCatalog(await f.text(),'CSV local aportado; origen no autenticado');if(id!==catVersion)return;catalog=a.records;catalogManifest=null;clearEvidence();catSource='CSV local · '+a.duplicates+' duplicados idénticos y '+a.noncode+' registros 9999 no diagnósticos omitidos';chosenDx=null;c.catalogCode=null;c.catalogLabel=null;c.catalogSource=null;c.stemiConfirmed=false;c.diagnosis='catalog_only';fields();renderDx();run()}catch(e){if(id===catVersion)$('codexStatus').textContent='Importación rechazada: '+e.message+'. Se conserva el catálogo anterior.'}finally{if(id===catVersion)$('dxFile').value=''}};
+$('dxReset').onclick=()=>{catVersion++;catalog=SEED;catalogManifest=null;clearEvidence();catSource='Semilla orientativa: no es el catálogo oficial completo';chosenDx=null;c.catalogCode=null;c.catalogLabel=null;c.catalogSource=null;c.stemiConfirmed=false;c.diagnosis='catalog_only';fields();renderDx();run()};
 
 function pos(k){const x=units?.find(u=>u.clues===IDS[k]);if(!x||x.location_quality!=='plausible'||x.latitude==null||x.longitude==null)return null;const p=[+x.latitude,+x.longitude];return p.every(Number.isFinite)&&p[0]>=25&&p[0]<=33&&p[1]>=-116&&p[1]<=-107?p:null}
 function fmt(v){return v==null?'—':v+' min'}
