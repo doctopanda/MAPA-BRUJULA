@@ -1,0 +1,29 @@
+name: Import public CIE-10 reference catalogue
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/codex-import.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: codex-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.repository == 'doctopanda/MAPA-BRUJULA' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Retrieve and validate open catalogue
+        run: python3 tools/import_cie10.py
+      - name: Commit only validated reference data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add codex/cie10.csv codex/manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data: import validated public HJM CIE-10 reference catalogue"
+          git push origin HEAD:main
