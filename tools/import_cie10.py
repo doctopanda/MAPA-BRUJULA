@@ -32,13 +32,18 @@ def process(raw):
     if len(heads)!=len(rdr.fieldnames or []): raise ValueError("Duplicate headers")
     if not {"CATALOG_KEY","NOMBRE"}<=heads.keys(): raise ValueError("Required catalog columns absent")
     fields=[k for k in FIELDS if k in heads]
-    seen={}; count=0; dup=0
+    seen={}; count=0; dup=0; noncode=[]
     for row in rdr:
         count+=1
         if count>100000: raise ValueError("Unexpected catalog size")
         item={k:str(row.get(heads[k]) or "").strip() for k in fields}
         code=normal(item["CATALOG_KEY"])
-        if not re.fullmatch(r"[A-Z][0-9]{2}(?:\.?[0-9A-Z]{1,3})?",code) or not 0<len(item["NOMBRE"])<=800: raise ValueError(f"Invalid code/name at row {count+1}")
+        if not code and not item["NOMBRE"] and not any(item.values()):
+            noncode.append({"row":count+1,"reason":"all selected catalog fields blank"})
+            continue
+        if not re.fullmatch(r"[A-Z][0-9]{2}(?:\.?[0-9A-Z]{1,3})?",code) or not 0<len(item["NOMBRE"])<=800:
+            print("Invalid reference row:",json.dumps({"row":count+1,"code":code[:100],"name":item["NOMBRE"][:150],"nonempty_fields":[k for k,v in item.items() if v]},ensure_ascii=False))
+            raise ValueError(f"Invalid code/name at row {count+1}")
         if any(any(ord(c)<32 and c not in "\t\n\r" for c in v) for v in item.values()): raise ValueError("Control characters in catalog")
         key=code.replace(".","");item["CATALOG_KEY"]=code
         if key in seen:
@@ -48,7 +53,7 @@ def process(raw):
     if len(seen)<5000 or len({k[0] for k in seen})<20: raise ValueError("Catalog appears incomplete; refusing publication")
     out=io.StringIO(newline="")
     w=csv.DictWriter(out,fieldnames=fields,lineterminator="\n");w.writeheader();w.writerows(seen.values())
-    return out.getvalue().encode("utf-8"),len(seen),count,dup
+    return out.getvalue().encode("utf-8"),len(seen),count,dup,noncode
 def main():
     meta=json.loads(fetch(API+"resource_show?"+urllib.parse.urlencode({"id":RID}),2_000_000))
     if not meta.get("success") or meta.get("result",{}).get("id")!=RID: raise ValueError("Unexpected resource identity")
@@ -91,9 +96,9 @@ def main():
             if offset>total: raise ValueError("Datastore exceeds reported count")
         raw=buffer.getvalue().encode("utf-8")
         print("Official datastore rows recovered:",total)
-    data,n,rows,dup=process(raw)
+    data,n,rows,dup,noncode=process(raw)
     output=pathlib.Path("codex");output.mkdir(exist_ok=True)
-    manifest={"schema":"brujula.cie10.catalog.v1","source":SOURCE,"download_url":url,"publisher":"Hospital Juárez de México / Secretaría de Salud","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","resource_id":RID,"source_last_modified":resource.get("last_modified"),"retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_sha256":hashlib.sha256(raw).hexdigest(),"csv_sha256":hashlib.sha256(data).hexdigest(),"codes":n,"source_rows":rows,"identical_duplicates":dup,"clinical_validation":False}
+    manifest={"schema":"brujula.cie10.catalog.v1","source":SOURCE,"download_url":url,"publisher":"Hospital Juárez de México / Secretaría de Salud","license":"CC BY 4.0","license_url":"https://creativecommons.org/licenses/by/4.0/","resource_id":RID,"source_last_modified":resource.get("last_modified"),"retrieved_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_sha256":hashlib.sha256(raw).hexdigest(),"csv_sha256":hashlib.sha256(data).hexdigest(),"codes":n,"source_rows":rows,"identical_duplicates":dup,"noncode_rows":noncode,"clinical_validation":False}
     (output/"cie10.csv").write_bytes(data);(output/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Validated reference codes:",n)
 if __name__=="__main__": main()
