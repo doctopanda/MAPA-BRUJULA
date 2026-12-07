@@ -1,6 +1,6 @@
 {
   "schema": "aura.alexandria.v1",
-  "retrieved_utc": "2026-12-07T04:26:10.647687+00:00",
+  "retrieved_utc": "2026-12-07T04:33:31.330275+00:00",
   "records": [
     {
       "source": "CENETEC",
@@ -605,57 +605,13 @@
     {
       "source": "CSG",
       "code": null,
-      "title": "PRONAM Diabetes tipo 2 y síndrome metabólico",
-      "kind": "PRONAM",
-      "url": "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf",
+      "title": "Infografía Dengue",
+      "kind": "Infografía",
+      "url": "https://pronamsalud.csg.gob.mx/infografia-dengue.pdf",
       "catalog_page": "https://pronamsalud.csg.gob.mx/",
       "status": "located",
       "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
-    },
-    {
-      "source": "CSG",
-      "code": null,
-      "title": "PRONAM Hipertensión Arterial Sistémica",
-      "kind": "PRONAM",
-      "url": "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf",
-      "catalog_page": "https://pronamsalud.csg.gob.mx/",
-      "status": "located",
-      "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
-    },
-    {
-      "source": "CSG",
-      "code": null,
-      "title": "PRONAM Enfermedad Renal Crónica",
-      "kind": "PRONAM",
-      "url": "https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf",
-      "catalog_page": "https://pronamsalud.csg.gob.mx/",
-      "status": "located",
-      "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
-    },
-    {
-      "source": "CSG",
-      "code": null,
-      "title": "PRONAM Sobrepeso y Obesidad",
-      "kind": "PRONAM",
-      "url": "https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf",
-      "catalog_page": "https://pronamsalud.csg.gob.mx/",
-      "status": "located",
-      "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
-    },
-    {
-      "source": "CSG",
-      "code": null,
-      "title": "PRONAM Primeros 1000 días de vida",
-      "kind": "PRONAM",
-      "url": "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf",
-      "catalog_page": "https://pronamsalud.csg.gob.mx/",
-      "status": "located",
-      "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
+      "discovery": "retained_previous_snapshot"
     },
     {
       "source": "CSG",
@@ -666,7 +622,7 @@
       "catalog_page": "https://pronamsalud.csg.gob.mx/",
       "status": "located",
       "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
+      "discovery": "retained_previous_snapshot"
     },
     {
       "source": "CSG",
@@ -677,18 +633,62 @@
       "catalog_page": "https://pronamsalud.csg.gob.mx/",
       "status": "located",
       "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
+      "discovery": "retained_previous_snapshot"
     },
     {
       "source": "CSG",
       "code": null,
-      "title": "Infografía Dengue",
-      "kind": "Infografía",
-      "url": "https://pronamsalud.csg.gob.mx/infografia-dengue.pdf",
+      "title": "PRONAM Diabetes tipo 2 y síndrome metabólico",
+      "kind": "PRONAM",
+      "url": "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf",
       "catalog_page": "https://pronamsalud.csg.gob.mx/",
       "status": "located",
       "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
+      "discovery": "retained_previous_snapshot"
+    },
+    {
+      "source": "CSG",
+      "code": null,
+      "title": "PRONAM Enfermedad Renal Crónica",
+      "kind": "PRONAM",
+      "url": "https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf",
+      "catalog_page": "https://pronamsalud.csg.gob.mx/",
+      "status": "located",
+      "clinical_approved": false,
+      "discovery": "retained_previous_snapshot"
+    },
+    {
+      "source": "CSG",
+      "code": null,
+      "title": "PRONAM Hipertensión Arterial Sistémica",
+      "kind": "PRONAM",
+      "url": "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf",
+      "catalog_page": "https://pronamsalud.csg.gob.mx/",
+      "status": "located",
+      "clinical_approved": false,
+      "discovery": "retained_previous_snapshot"
+    },
+    {
+      "source": "CSG",
+      "code": null,
+      "title": "PRONAM Primeros 1000 días de vida",
+      "kind": "PRONAM",
+      "url": "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf",
+      "catalog_page": "https://pronamsalud.csg.gob.mx/",
+      "status": "located",
+      "clinical_approved": false,
+      "discovery": "retained_previous_snapshot"
+    },
+    {
+      "source": "CSG",
+      "code": null,
+      "title": "PRONAM Sobrepeso y Obesidad",
+      "kind": "PRONAM",
+      "url": "https://pronamsalud.csg.gob.mx/pronam-sobrepeso-y-obesidad-adultos.pdf",
+      "catalog_page": "https://pronamsalud.csg.gob.mx/",
+      "status": "located",
+      "clinical_approved": false,
+      "discovery": "retained_previous_snapshot"
     },
     {
       "source": "IMSS",
@@ -699,7 +699,7 @@
       "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica",
       "status": "located",
       "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
+      "discovery": "retained_previous_snapshot"
     },
     {
       "source": "IMSS",
@@ -710,18 +710,7 @@
       "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica",
       "status": "located",
       "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
-    },
-    {
-      "source": "IMSS",
-      "code": "SSA-156-08",
-      "title": "Diarrea aguda en niños (versión anterior; cotejar SS-156-24)",
-      "kind": "GRR",
-      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/156GRR.pdf",
-      "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica",
-      "status": "located",
-      "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
+      "discovery": "retained_previous_snapshot"
     },
     {
       "source": "IMSS",
@@ -732,7 +721,18 @@
       "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica",
       "status": "located",
       "clinical_approved": false,
-      "discovery": "curated_direct_reference_not_retrieved_by_runner"
+      "discovery": "retained_previous_snapshot"
+    },
+    {
+      "source": "IMSS",
+      "code": "SSA-156-08",
+      "title": "Diarrea aguda en niños (versión anterior; cotejar SS-156-24)",
+      "kind": "GRR",
+      "url": "https://www.imss.gob.mx/sites/all/statics/guiasclinicas/156GRR.pdf",
+      "catalog_page": "https://www.imss.gob.mx/guias_practicaclinica",
+      "status": "located",
+      "clinical_approved": false,
+      "discovery": "retained_previous_snapshot"
     }
   ],
   "pages": [
@@ -747,183 +747,157 @@
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=1",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=2",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=3",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=4",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=5",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=6",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=7",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=8",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=9",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=10",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=11",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=12",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=13",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=14",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=15",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=16",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=17",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=18",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=19",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=20",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=21",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=22",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=23",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=24",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=25",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "IMSS",
       "url": "https://www.imss.gob.mx/guias_practicaclinica?field_categoria_gs_value=All&page=26",
       "count": 0,
-      "status": "failed",
-      "error": "HTTP Error 403: Forbidden"
+      "status": "not_attempted_after_failure"
     },
     {
       "source": "CENETEC",
@@ -938,7 +912,50 @@
       "status": "no_metadata_extracted"
     }
   ],
-  "pdf_checks": [],
+  "pdf_checks": [
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-cancer-de-mama.pdf",
+      "status": "retrieved_transiently",
+      "sha256": "e24fb5a1316d5e57d93ab48d5601cce0c0a4cf33f76b337cde1e735af887335c",
+      "bytes": 9484115,
+      "final_url": "https://pronamsalud.csg.gob.mx/pronam-cancer-de-mama.pdf"
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-dengue.pdf",
+      "status": "retrieved_transiently",
+      "sha256": "a0c12c728744601d8b572e4d56650e2ce51a9699f8a0179307fa9f891841a1fe",
+      "bytes": 4671408,
+      "final_url": "https://pronamsalud.csg.gob.mx/pronam-dengue.pdf"
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf",
+      "status": "retrieved_transiently",
+      "sha256": "d9dfa7cb90daee11ff180dfef1d3de5463f73f1ab0c76255c1a64d850b1a71e1",
+      "bytes": 3176205,
+      "final_url": "https://pronamsalud.csg.gob.mx/pronam-diabetes-tipo2-sindrome-metabolico.pdf"
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf",
+      "status": "retrieved_transiently",
+      "sha256": "5e745b341cc1d1830320eb03b5d77090d78dbdd249d32b64ee98654a1d03d808",
+      "bytes": 1504462,
+      "final_url": "https://pronamsalud.csg.gob.mx/pronam-enfermedad-renal-cronica.pdf"
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf",
+      "status": "retrieved_transiently",
+      "sha256": "5a492b42ed4a77c2dcf912cf09156c9d33ee8c90cc843c3d2f00c1123c845e73",
+      "bytes": 3870287,
+      "final_url": "https://pronamsalud.csg.gob.mx/pronam-hipertension-arterial-sistemica.pdf"
+    },
+    {
+      "url": "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf",
+      "status": "retrieved_transiently",
+      "sha256": "d00b3e66ca8609359a81d6e6c231dadd6f6f852370c73cf7d61b7a8779341050",
+      "bytes": 1393457,
+      "final_url": "https://pronamsalud.csg.gob.mx/pronam-primeros-1000-dias.pdf"
+    }
+  ],
   "counts": {
     "documents": 72,
     "sources": {
@@ -947,10 +964,13 @@
       "CSG": 8
     },
     "paired_guide_codes": 0,
-    "verified_pdf_transfers": 0,
+    "verified_pdf_transfers": 6,
     "pages_ok": 1
   },
   "clinical_approved": false,
   "curated_count": 12,
-  "note": "CENETEC collected automatically; curated direct references from CASE CONTROL and official public search. No PDF archived or clinical approval."
+  "fresh_reference_urls": 60,
+  "retained_reference_urls": 12,
+  "previous_retrieved_utc": "2026-12-07T04:26:10.647687+00:00",
+  "note": "A retained record is not evidence of current availability or validity."
 }
