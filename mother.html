@@ -162,7 +162,7 @@ function vehicleAt(v,t,turn){for(const j of v.trips){if(t>=j.dispatch&&(j.return
 
 
 return {simulate,DEFAULT,copy};})();
-const MANIFEST={"oracle.html":"b3a71f63819f2e299540fc8380a32f4ec22eb32e","chronos.html":"0b1c68b7abfd00b4d2eac8d10239ed1bf4239cbf","command.html":"3dae4e4e341e49799ae98fea6704e7080600b305","multiverse.html":"758fab39b8513dc06643c11c4a64757d0fdcdedf","nexus.html":"4917c335331e59f2ee8114e3361719fa5482a782"},BASE='https://ddyymyhyadtidwfjuevq.supabase.co/rest/v1',KEY="sb_publishable_6Fn8JDF4zzOT8YYUaH-1Gw_jfoDIuSu";
+const MANIFEST={"oracle.html":"b3a71f63819f2e299540fc8380a32f4ec22eb32e","chronos.html":"0b1c68b7abfd00b4d2eac8d10239ed1bf4239cbf","command.html":"3dae4e4e341e49799ae98fea6704e7080600b305","multiverse.html":"758fab39b8513dc06643c11c4a64757d0fdcdedf"},BASE='https://ddyymyhyadtidwfjuevq.supabase.co/rest/v1',KEY="sb_publishable_6Fn8JDF4zzOT8YYUaH-1Gw_jfoDIuSu";
 
 const defaultConfig=()=>({year:2026,week:28,transfer:40,day:30,stress:100,share:50,budget:3,target:60,agreement:true,ures:true,hge:true,csrECG:true,umfECG:true,hgePCI:true,radius:60});
 function summary(r){return {completed:r.completed,unserved:r.unserved,meanDispatch:r.meanDispatch,meanReception:r.meanReception,meanTotal:r.meanTotal,worstTotal:r.worstTotal??null,peakQueue:r.peakQueue??r.peakWait??null}}
