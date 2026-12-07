@@ -38,6 +38,9 @@ def process(raw):
         if count>100000: raise ValueError("Unexpected catalog size")
         item={k:str(row.get(heads[k]) or "").strip() for k in fields}
         code=normal(item["CATALOG_KEY"])
+        if code=="9999" and item["NOMBRE"]=="9999":
+            noncode.append({"row":count+1,"reason":"source sentinel 9999; not a diagnosis code","source_fields":item})
+            continue
         if not code and not item["NOMBRE"] and not any(item.values()):
             noncode.append({"row":count+1,"reason":"all selected catalog fields blank"})
             continue
