@@ -100,7 +100,12 @@ const FAMILY=[
  ['Salud mental',['F'],'https://www.who.int/teams/mental-health-and-substance-use/treatment-care/mental-health-gap-action-programme','OMS mhGAP']
 ];
 function familyFor(code){const k=codeKey(code);return FAMILY.find(f=>f[1].some(p=>k.startsWith(p)))||null}
-function searchCatalog(records,q){const text=norm(q),key=codeKey(text),words=text.split(/\s+/).filter(Boolean);return records.filter(r=>!text||codeKey(r.code).startsWith(key)||words.every(w=>norm(r.label+' '+r.aliases).includes(w))).sort((a,b)=>Number(codeKey(b.code)===key)-Number(codeKey(a.code)===key)||a.code.localeCompare(b.code)).slice(0,80)}
+function searchCatalog(records,q){
+ const text=norm(q),key=codeKey(text),words=text.split(/\s+/).filter(Boolean);
+ function rank(r){if(!text)return 0;const code=codeKey(r.code),label=norm(r.label),aliases=norm(r.aliases),tokens=label.split(/[^A-Z0-9]+/);
+ if(code===key)return 100;if(label===text)return 95;if(code.startsWith(key))return 90;if(label.startsWith(text+' '))return 85;if(aliases.split(/\s+/).includes(text))return 80;if(words.every(w=>tokens.includes(w)))return 75;if(label.includes(text))return 65;if(words.every(w=>(label+' '+aliases).includes(w)))return 50;return -1}
+ return records.map(r=>({r,score:rank(r)})).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.r.code.localeCompare(b.r.code)).slice(0,80).map(x=>x.r)
+}
 function diagnosisBinding(r,confirmed){return r&&['I210','I211','I212','I213'].includes(codeKey(r.code))&&confirmed?'stemi':'catalog_only'}
 
 const COMORB=[['dm','Diabetes'],['htn','Hipertensión'],['smoke','Tabaquismo'],['ckd','Enfermedad renal'],['cad','Cardiopatía previa'],['anticoag','Anticoagulación'],['bleeding','Antecedente hemorrágico']];
