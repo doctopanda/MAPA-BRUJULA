@@ -183,7 +183,7 @@ for(const id of ['age','sex','dx','dxPick'])$(id).addEventListener('change',()=>
 $('consent').addEventListener('change',()=>{if(!$('consent').checked)invalidateCompare()});
 
 /* Dynamic routing: documental inventory only. All operational overrides are session-local. */
-let dynBusy=false,dynEpoch=0,dynCtrl=null,dynLine=null,dynDisabled=new Set(),dynResult=[],dynAuto=false,dynSourceCache=new Map();
+let dynBusy=false,dynEpoch=0,dynCtrl=null,dynLine=null,dynDisabled=new Set(),dynDisabledResources=new Map(),dynResult=[],dynAuto=false,dynSourceCache=new Map();
 const dynOpts=[
  ['sp:urgencias','Consultorio de urgencias (SINERHIAS)'],
  ['sp:medicina_general','Consultorio de medicina general (SINERHIAS)'],
@@ -214,11 +214,11 @@ function dynamicDx(){
 function updateDynamic(){
  $('dynRun').disabled=!ready||!origin||dynBusy||roadBusy||routeTimer!==null;
  $('dynCancel').disabled=!dynBusy;
- $('dynRestore').disabled=dynBusy||!dynDisabled.size;
+ $('dynRestore').disabled=dynBusy||(!dynDisabled.size&&!dynDisabledResources.size);
 }
 function clearDynamicLine(){if(dynLine&&map){map.removeLayer(dynLine);dynLine=null}}
 function invalidateDynamic(){
- dynEpoch++;dynCtrl?.abort();dynAuto=false;dynResult=[];clearDynamicLine();
+ dynEpoch++;dynCtrl?.abort();dynAuto=false;dynResult=[];if(dynLine){clearDynamicLine();$('metrics').replaceChildren();$('routeTitle').textContent='Ruta documental pendiente de recálculo';$('roadStatus').textContent='Escenario modificado; no hay trayecto vigente.'}
  $('dynOutput').replaceChildren();$('dynStatus').textContent='Escenario cambiado. Construye rutas nuevamente.';
 }
 function dynState(u,k,sp){
@@ -236,8 +236,8 @@ async function dynEvidence(k){
  const m=new Map();for(const r of data){if(m.has(r.clues)&&m.get(r.clues)!==r.evidence_state)m.set(r.clues,'unknown');else m.set(r.clues,r.evidence_state)}
  dynSourceCache.set(k,m);return m;
 }
-function dynCandidates(all,a,k,ev,excluded){
- return all.filter(u=>u.operation_status==='EN OPERACION'&&valid(u)&&!excluded.has(u.clues)&&dynState(u,k,ev)==='positive_report')
+function dynCandidates(all,a,k,ev,excluded,excludedResources=new Map()){
+ return all.filter(u=>u.operation_status==='EN OPERACION'&&valid(u)&&!excluded.has(u.clues)&&!excludedResources.get(u.clues)?.has(k)&&dynState(u,k,ev)==='positive_report')
  .map(u=>({u,km:km(a,[+u.latitude,+u.longitude])})).sort((a,b)=>a.km-b.km||a.u.clues.localeCompare(b.u.clues));
 }
 function dynShortlist(candidates,limit){return candidates.slice(0,limit)}
@@ -261,7 +261,7 @@ async function dynRoad(a,stops,epoch){
  }finally{clearTimeout(t);if(dynCtrl===c)dynCtrl=null}
 }
 function drawDynamic(p){
- if(!p?.road||!map)return;clearDynamicLine();
+ if(!p?.road||!map)return;clearDynamicLine();selected=null;displayRows();update();
  if(line){map.removeLayer(line);line=null}
  dynLine=L.layerGroup().addTo(map);
  if(p.road.points.length>1)L.polyline(p.road.points,{color:'#146f65',weight:6}).addTo(dynLine);
@@ -273,15 +273,17 @@ function drawDynamic(p){
 }
 function renderExcluded(){
  const p=$('dynExcluded');p.replaceChildren();
- if(!dynDisabled.size)return;
- el('strong','Unidades desactivadas en este escenario',p);
+ if(!dynDisabled.size&&!dynDisabledResources.size)return;
+ el('strong','Cambios operativos del escenario (no modifican SINERHIAS)',p);
  for(const key of dynDisabled){const u=units.find(x=>x.clues===key);const b=el('button','Restaurar '+(u?.name||key),p);b.className='secondary';b.style.margin='4px';b.disabled=dynBusy;b.onclick=()=>{dynDisabled.delete(key);invalidateDynamic();renderExcluded();dynRun()}}
+ for(const [key,ks] of dynDisabledResources)for(const k of ks){const u=units.find(x=>x.clues===key);const b=el('button','Restaurar '+(dynOpts.find(x=>x[0]===k)?.[1]||k)+' · '+(u?.name||key),p);b.className='secondary';b.style.margin='4px';b.disabled=dynBusy;b.onclick=()=>{ks.delete(k);if(!ks.size)dynDisabledResources.delete(key);invalidateDynamic();renderExcluded();dynRun()}}
 }
 function dynOff(x){dynDisabled.add(x.u.clues);invalidateDynamic();renderExcluded();dynRun()}
+function dynResourceOff(x,k){if(!dynDisabledResources.has(x.u.clues))dynDisabledResources.set(x.u.clues,new Set());dynDisabledResources.get(x.u.clues).add(k);invalidateDynamic();renderExcluded();dynRun()}
 function renderDynamic(plans,firstCount,finalCount,goal,staged,delay){
  const p=$('dynOutput');p.replaceChildren();const first=dynRank(plans.filter(x=>x.kind==='first')),end=dynRank(plans.filter(x=>x.kind==='final'));
  el('p',firstCount+' candidatos iniciales y '+finalCount+' candidatos al requisito final con evidencia histórica positiva en toda la red cargada. Comparación vial de una preselección, no óptimo global.',p).className='muted';
- if(!finalCount)el('h3','SIN DESTINO FINAL ACREDITADO PARA EL REQUISITO',p);
+ if(!finalCount)el('h3','SIN EVIDENCIA DOCUMENTAL DEL REQUISITO FINAL',p);
  if(goal.startsWith('missing:'))el('p','La base no contiene evidencia específica para '+(dynOpts.find(x=>x[0]===goal)?.[1]||goal)+'. No se reemplaza con cardiología, quirófano ni nivel de atención.',p);
  function group(title,rs){
  el('h3',title,p);if(!rs.length){el('p','Sin ruta vial calculable en la preselección.',p);return}
@@ -291,10 +293,14 @@ function renderDynamic(plans,firstCount,finalCount,goal,staged,delay){
  el('div',r.stops.map(x=>(x.u.institution_name||x.u.institution_code)+' / '+x.u.level_of_care).join(' → '),card).className='muted';
  el('div',r.road.km.toFixed(1)+' km viales · '+Math.ceil(r.road.min)+' min de conducción',card);
  if(r.road.legs?.length>1)el('div',r.road.legs.map((l,j)=>'Tramo '+(j+1)+': '+l.km.toFixed(1)+' km / '+Math.ceil(l.min)+' min').join(' · '),card).className='muted';
- if(r.kind==='final'&&staged)el('div',delay===null?'Demora intermedia desconocida; tiempo total no calculable.':'Conducción + demora intermedia: '+Math.ceil(r.road.min+delay)+' min. No incluye otras esperas.',card);
+ if(r.kind==='final'&&staged&&r.stops.length>1)el('div',delay===null?'Demora intermedia desconocida; tiempo total no calculable.':'Conducción + demora intermedia: '+Math.ceil(r.road.min+delay)+' min. No incluye otras esperas.',card);
  el('div','Capacidad documental histórica · confirmar operación, recepción y transporte con regulación médica.',card).className='muted';
  const b=el('button','Trazar',card);b.className='secondary';b.onclick=()=>drawDynamic(r);
- for(const x of r.stops){const off=el('button','No disponible: '+x.u.name,card);off.className='secondary';off.style.margin='4px';off.onclick=()=>dynOff(x)}
+ for(const [j,x] of r.stops.entries()){
+ const off=el('button','Unidad no disponible: '+x.u.name,card);off.className='secondary';off.style.margin='4px';off.onclick=()=>dynOff(x);
+ const keys=r.kind==='first'?[$('dynInitial').value]:staged&&r.stops.length===1?[$('dynInitial').value,$('dynFinal').value]:[staged&&j===0?$('dynInitial').value:$('dynFinal').value];
+ for(const k of new Set(keys)){const rb=el('button','Recurso no disponible: '+(dynOpts.find(v=>v[0]===k)?.[1]||k),card);rb.className='secondary';rb.style.margin='4px';rb.onclick=()=>dynResourceOff(x,k)}
+ }
  }
  }
  group('Acceso inicial documentado (no implica estabilización)',first);
@@ -313,10 +319,10 @@ async function dynRun(){
  try{
  $('dynStatus').textContent='Buscando evidencia histórica en SINERHIAS…';
  const [ev1,ev2]=await Promise.all([dynEvidence(k1),dynEvidence(k2)]);if(epoch!==dynEpoch)return;
- const c1=dynCandidates(units,a,k1,ev1,dynDisabled),c2=dynCandidates(units,a,k2,ev2,dynDisabled);
+ const c1=dynCandidates(units,a,k1,ev1,dynDisabled,dynDisabledResources),c2=dynCandidates(units,a,k2,ev2,dynDisabled,dynDisabledResources);
  const first=dynShortlist(c1,staged?2:3),last=dynShortlist(c2,3);
  const plans=first.map(x=>({kind:'first',stops:[x]}));
- if(staged){for(const x of first)for(const y of last)if(x.u.clues!==y.u.clues)plans.push({kind:'final',stops:[x,y]});}
+ if(staged){for(const x of first)for(const y of last)plans.push({kind:'final',stops:x.u.clues===y.u.clues?[x]:[x,y]});}
  else for(const x of last)plans.push({kind:'final',stops:[x]});
  for(let i=0;i<plans.length;i++){if(epoch!==dynEpoch||!$('consent').checked)return;const p=plans[i];$('dynStatus').textContent='Consultando trayecto '+(i+1)+' de '+plans.length+'…';try{p.road=await dynRoad(a,p.stops,epoch)}catch(e){p.error=e.message;if(/HTTP (429|403|503)/.test(e.message))break}}
  if(epoch!==dynEpoch)return;dynResult=plans;winner=renderDynamic(plans,c1.length,c2.length,k2,staged,delay);
@@ -326,11 +332,11 @@ async function dynRun(){
 }
 $('dynRun').onclick=dynRun;
 $('dynCancel').onclick=()=>{invalidateDynamic();$('dynStatus').textContent='Cálculo cancelado.'};
-$('dynRestore').onclick=()=>{dynDisabled.clear();invalidateDynamic();renderExcluded();dynRun()};
+$('dynRestore').onclick=()=>{dynDisabled.clear();dynDisabledResources.clear();invalidateDynamic();renderExcluded();dynRun()};
 for(const id of ['dynInitial','dynFinal','dynStage','dynDelay'])$(id).onchange=()=>invalidateDynamic();
 $('dxPick').addEventListener('change',dynamicDx);
 $('service').addEventListener('change',()=>{if(!codeKey($('dxPick').value).startsWith('I21'))dynamicDx()});
 $('consent').addEventListener('change',()=>{if(!$('consent').checked)invalidateDynamic()});
-$('reset').addEventListener('click',()=>{dynDisabled.clear();dynSourceCache.clear();$('dynStage').checked=false;$('dynDelay').value='';dynamicDx();renderExcluded()});
+$('reset').addEventListener('click',()=>{dynDisabled.clear();dynDisabledResources.clear();dynSourceCache.clear();$('dynStage').checked=false;$('dynDelay').value='';dynamicDx();renderExcluded()});
 mapInit();loadDX();load();update();
 </script></body></html>
